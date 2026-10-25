@@ -4,7 +4,12 @@ import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Reveal } from "@/components/home/Reveal";
-import { featureClip, wideClip, type EateryClip } from "@/lib/eatery-media";
+import {
+  beautyClips,
+  featureClip,
+  wideClip,
+  type EateryClip,
+} from "@/lib/eatery-media";
 import { cn } from "@/lib/utils";
 import { useCapability } from "@/lib/use-capability";
 
@@ -145,6 +150,24 @@ export function VideoMoments() {
             />
           </Reveal>
         </div>
+
+        {/* moving postcards — the beauty of the place */}
+        <Reveal>
+          <div className="mt-20 sm:mt-24">
+            <p className="flex items-center gap-3 text-[0.65rem] font-bold uppercase tracking-[0.26em] text-ivory-100/50">
+              <span className="h-px w-8 bg-saffron-400/50" aria-hidden="true" />
+              Moving postcards
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-5">
+              {beautyClips.map((clip) => (
+                <LazyClip key={clip.src} clip={clip} className="aspect-[3/4]" />
+              ))}
+            </div>
+            <p className="mt-4 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ivory-100/40">
+              Scenes from around Shama · Bageshwar
+            </p>
+          </div>
+        </Reveal>
 
         <Reveal>
           <div className="relative mt-20 sm:mt-28">

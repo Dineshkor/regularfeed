@@ -77,21 +77,27 @@ export const dayPhotos = {
   ),
 } as const;
 
-/** Menu card photography keyed by item slug. */
-export const menuPhotos: Record<string, EateryPhoto> = {
-  "aloo-paratha": photo(
+/** Menu photography keyed by menu category slug (fallback panel otherwise). */
+export const categoryPhotos: Record<string, EateryPhoto> = {
+  breakfast: photo(
     "photo-11.jpg",
     900,
     1600,
     "Hot parathas served with curd at The Click Eatery",
   ),
-  "masala-maggi": photo(
+  maggi: photo(
     "photo-08.jpg",
     1024,
     1600,
     "A steaming bowl of noodles at The Click Eatery",
   ),
-  "pahadi-thali": photo(
+  momos: photo(
+    "photo-12.jpg",
+    1092,
+    1600,
+    "Fresh momos with chutney against the valley view",
+  ),
+  mains: photo(
     "photo-06.jpg",
     1186,
     1600,
@@ -141,6 +147,24 @@ export const featureClip = clip(
   1024,
   "The valley moving outside The Click Eatery",
 );
+
+/** Portrait pair of scenic clips — the beauty of the place. */
+export const beautyClips: EateryClip[] = [
+  clip(
+    "clip-02.mp4",
+    "clip-02.jpg",
+    576,
+    1024,
+    "Scenery around The Click Eatery",
+  ),
+  clip(
+    "clip-03.mp4",
+    "clip-03.jpg",
+    480,
+    768,
+    "Scenery around Shama, Bageshwar",
+  ),
+];
 
 export const wideClip = clip(
   "clip-06.mp4",
