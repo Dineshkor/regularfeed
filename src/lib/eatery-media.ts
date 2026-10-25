@@ -64,10 +64,10 @@ export const dayPhotos = {
     "A plate of fresh momos with chutney held up against the valley view",
   ),
   afternoon: photo(
-    "photo-10.jpg",
-    1222,
+    "photo-09.jpg",
+    1578,
     1600,
-    "The mountain view framed by the eatery window",
+    "Clouds rolling through the valley seen from The Click Eatery",
   ),
   evening: photo(
     "photo-02.jpg",
