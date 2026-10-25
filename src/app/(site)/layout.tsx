@@ -1,0 +1,20 @@
+import type { ReactNode } from "react";
+
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+
+/**
+ * Layout for the shop side of the site. The restaurant section has its own
+ * layout and header.
+ */
+export default function SiteLayout({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <SiteHeader />
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
