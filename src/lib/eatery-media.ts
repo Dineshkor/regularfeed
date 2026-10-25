@@ -40,7 +40,7 @@ const clip = (
   height: number,
   alt: string,
 ): EateryClip => ({
-  src: `/clickeatery/${file}`,
+  src: `/clickeatery/web/${file}`,
   poster: `/clickeatery/posters/${posterFile}`,
   width,
   height,
@@ -105,7 +105,7 @@ export const categoryPhotos: Record<string, EateryPhoto> = {
   ),
 };
 
-/** Ambience gallery — interiors, details, the building. */
+/** Ambience gallery — interiors, details, the building, the view. */
 export const galleryPhotos: EateryPhoto[] = [
   photo(
     "photo-01.jpg",
@@ -132,6 +132,12 @@ export const galleryPhotos: EateryPhoto[] = [
     "The eatery building above the valley",
   ),
   photo(
+    "photo-10.jpg",
+    1222,
+    1600,
+    "The mountain view framed by the eatery window",
+  ),
+  photo(
     "photo-05.jpg",
     900,
     1600,
@@ -139,12 +145,12 @@ export const galleryPhotos: EateryPhoto[] = [
   ),
 ];
 
-/** Lazy background clips. Posters make them look intentional before play. */
+/** Lazy background clips (web re-encodes in /web; posters extracted from originals). */
 export const featureClip = clip(
   "clip-01.mp4",
   "clip-01.jpg",
-  576,
-  1024,
+  540,
+  960,
   "The valley moving outside The Click Eatery",
 );
 
@@ -153,8 +159,8 @@ export const beautyClips: EateryClip[] = [
   clip(
     "clip-02.mp4",
     "clip-02.jpg",
-    576,
-    1024,
+    540,
+    960,
     "Scenery around The Click Eatery",
   ),
   clip(
@@ -169,7 +175,7 @@ export const beautyClips: EateryClip[] = [
 export const wideClip = clip(
   "clip-06.mp4",
   "clip-06.jpg",
-  1024,
-  576,
+  960,
+  540,
   "A wide view of the hills around Shama",
 );

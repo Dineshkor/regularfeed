@@ -139,7 +139,8 @@ export function VideoMoments() {
               gets cold.
             </p>
             <p className="mt-4 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ivory-100/40">
-              Clips play on Wi-Fi and good connections only
+              Clips load only when you reach them — and never on data-saving
+              connections
             </p>
           </Reveal>
 

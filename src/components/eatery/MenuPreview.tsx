@@ -73,6 +73,8 @@ export function MenuPreview() {
                   key={category.slug}
                   type="button"
                   role="tab"
+                  id={`menu-tab-${category.slug}`}
+                  aria-controls="menu-panel"
                   aria-selected={isActive}
                   onClick={() => setActiveSlug(category.slug)}
                   className={cn(
@@ -106,6 +108,8 @@ export function MenuPreview() {
                     key={category.slug}
                     type="button"
                     role="tab"
+                    id={`menu-tab-${category.slug}`}
+                    aria-controls="menu-panel"
                     aria-selected={isActive}
                     onClick={() => setActiveSlug(category.slug)}
                     className={cn(
@@ -124,6 +128,9 @@ export function MenuPreview() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.ul
                 key={active.slug}
+                role="tabpanel"
+                id="menu-panel"
+                aria-labelledby={`menu-tab-${active.slug}`}
                 initial={reducedMotion ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
