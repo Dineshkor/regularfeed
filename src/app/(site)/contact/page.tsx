@@ -2,6 +2,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Clock,
+  Mail,
   MapPin,
   MessageCircle,
   Mountain,
@@ -18,6 +19,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { ContactNoteForm } from "@/components/contact/ContactNoteForm";
 import { RouteSketch } from "@/components/contact/RouteSketch";
 import { Reveal } from "@/components/home/Reveal";
 import { buttonStyles } from "@/components/ui/Button";
@@ -31,7 +33,7 @@ import { buildWhatsAppUrl, mapsSearchUrl } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Visit us",
   description:
-    "Directions to The Click Eatery on Shama Leeti Road, Bageshwar — what to order first, and how the family pantry ships provisions across India.",
+    "Directions to The Click Eatery on Shama Leeti Road, Bageshwar — what to order first, how the family pantry ships provisions across India, and how to leave a note for the family.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Visit The Click Eatery — Shama, Bageshwar",
@@ -236,8 +238,14 @@ export default function ContactPage() {
 
             {!whatsappHref && !phoneHref ? (
               <p className="hero-reveal mt-5 max-w-md text-[0.72rem] leading-5 text-ivory-100/45" style={{ animationDelay: "280ms" }}>
-                Our phone and WhatsApp lines are being confirmed. Until then,
-                Maps will bring you to the door.
+                Our phone and WhatsApp lines are being confirmed. Until then,{" "}
+                <a
+                  href="#write"
+                  className="text-ivory-100/75 underline decoration-saffron-400/40 underline-offset-2 transition-colors hover:text-ivory-50"
+                >
+                  leave a note
+                </a>{" "}
+                or let Maps bring you to the door.
               </p>
             ) : null}
           </div>
@@ -398,6 +406,73 @@ export default function ContactPage() {
               );
             })}
           </div>
+        </Container>
+      </section>
+
+      <section
+        id="write"
+        className="relative scroll-mt-24 overflow-clip bg-forest-950 py-20 text-ivory-50 sm:py-28"
+      >
+        <div
+          className="grain pointer-events-none absolute inset-0 opacity-[0.14] mix-blend-overlay"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-40 top-1/3 h-[34rem] w-[34rem] rounded-full bg-saffron-500/10 blur-3xl"
+          aria-hidden="true"
+        />
+
+        <Container className="relative grid items-start gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28">
+            <Reveal>
+              <p className="eyebrow flex items-center gap-3 text-saffron-300">
+                <span className="h-px w-9 bg-saffron-400/60" />
+                A note for the family
+              </p>
+              <h2 className="mt-4 font-serif text-4xl leading-[0.98] tracking-[-0.045em] sm:text-5xl">
+                Write up
+                <span className="block italic text-saffron-300">the hill.</span>
+              </h2>
+              <p className="mt-5 max-w-md text-base leading-8 text-ivory-100/70">
+                Stock questions, delivery notes, or something about a visit —
+                write it here and it reaches the family in Shama.
+              </p>
+
+              <ul className="mt-8 space-y-5 border-t border-ivory-50/15 pt-6">
+                <li className="flex gap-3.5">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ivory-50/15 bg-forest-900/60 text-saffron-300">
+                    <Phone className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-ivory-50">
+                      We reply by phone.
+                    </p>
+                    <p className="mt-0.5 text-[0.78rem] leading-5 text-ivory-200/60">
+                      Leave a number that reaches you in the hills.
+                    </p>
+                  </div>
+                </li>
+                <li className="flex gap-3.5">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ivory-50/15 bg-forest-900/60 text-saffron-300">
+                    <Mail className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-ivory-50">
+                      No account, no list.
+                    </p>
+                    <p className="mt-0.5 text-[0.78rem] leading-5 text-ivory-200/60">
+                      The note goes to the shop counter; nothing is added to a
+                      newsletter.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.08}>
+            <ContactNoteForm />
+          </Reveal>
         </Container>
       </section>
 

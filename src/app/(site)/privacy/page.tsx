@@ -24,7 +24,7 @@ export default function PrivacyPage() {
       summary={[
         "Your basket lives in your browser, not an account.",
         "No advertising trackers, and we don't sell your details.",
-        "Order details are used to pack, deliver, and support your order.",
+        "Order details and contact notes are used only to reply and support you.",
         "Ask us any time to see, correct, or delete your details.",
       ]}
       sections={[
@@ -56,6 +56,18 @@ export default function PrivacyPage() {
               over the phone or WhatsApp, those details stay in that
               conversation. If you use the site&apos;s checkout when it opens,
               the details go directly to the shop.
+            </p>
+          ),
+        },
+        {
+          id: "notes",
+          title: "When you send a note",
+          body: (
+            <p>
+              If you use the message card on the{" "}
+              <PolicyLink href="/contact">contact page</PolicyLink>, we store
+              your name, phone number, and message so the family can reply. The
+              note stays with the shop and is not added to any mailing list.
             </p>
           ),
         },
