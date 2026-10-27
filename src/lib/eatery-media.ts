@@ -47,12 +47,12 @@ const clip = (
   alt,
 });
 
-/** Full-screen intro: a steaming bowl from the kitchen, served against the light. */
+/** Intro portrait: momos held up against the valley. */
 export const heroPhoto = photo(
-  "photo-08.jpg",
-  1024,
+  "photo-12.jpg",
+  1092,
   1600,
-  "A steaming bowl of noodles from The Click Eatery kitchen",
+  "Momos held up against the valley at The Click Eatery",
 );
 
 /** The day journey — morning, afternoon, evening. */
@@ -61,49 +61,51 @@ export const dayPhotos = {
     "photo-12.jpg",
     1092,
     1600,
-    "A plate of fresh momos with chutney held up against the valley view",
+    "Momos against the valley",
   ),
   afternoon: photo(
     "photo-09.jpg",
     1578,
     1600,
-    "Clouds rolling through the valley seen from The Click Eatery",
+    "Lunch laid out on the long table",
   ),
   evening: photo(
     "photo-02.jpg",
     1032,
     1600,
-    "Warm evening light through the eatery doorway",
+    "Mist at the windows",
   ),
 } as const;
 
 /** Menu photography keyed by menu category slug (fallback panel otherwise). */
 export const categoryPhotos: Record<string, EateryPhoto> = {
-  breakfast: photo(
-    "photo-11.jpg",
-    900,
-    1600,
-    "Hot parathas served with curd at The Click Eatery",
-  ),
-  maggi: photo(
-    "photo-08.jpg",
-    1024,
-    1600,
-    "A steaming bowl of noodles at The Click Eatery",
-  ),
   momos: photo(
     "photo-12.jpg",
     1092,
     1600,
-    "Fresh momos with chutney against the valley view",
+    "Momos against the valley",
   ),
-  mains: photo(
+  "noodles-fried-rice": photo(
+    "photo-10.jpg",
+    1222,
+    1600,
+    "Chow mein tossed in house sauce",
+  ),
+  "protein-gravy": photo(
     "photo-06.jpg",
     1186,
     1600,
-    "A hot skillet dish served at The Click Eatery",
+    "Chilli chicken in a skillet",
   ),
 };
+
+/** Marigolds in bloom outside the eatery — also the shop page's ambient backdrop. */
+export const marigoldPhoto = photo(
+  "photo-11.jpg",
+  900,
+  1600,
+  "Marigolds by the deck",
+);
 
 /** Ambience gallery — interiors, details, the building, the view. */
 export const galleryPhotos: EateryPhoto[] = [
@@ -111,64 +113,59 @@ export const galleryPhotos: EateryPhoto[] = [
     "photo-01.jpg",
     920,
     1600,
-    "Wooden tables inside The Click Eatery",
+    "Wooden tables in the dining hall",
   ),
   photo(
     "photo-07.jpg",
     900,
     1600,
-    "The eatery frontage on the hill road",
+    "Skillet and momos on the table",
   ),
   photo(
     "photo-04.jpg",
     846,
     1600,
-    "Weathered table wood, close up",
+    "Weathered table wood",
   ),
   photo(
     "photo-03.jpg",
     952,
     1600,
-    "The eatery building above the valley",
+    "The eatery above the clouds",
   ),
   photo(
     "photo-10.jpg",
     1222,
     1600,
-    "The mountain view framed by the eatery window",
+    "Chow mein tossed in house sauce",
   ),
-  photo(
-    "photo-05.jpg",
-    900,
-    1600,
-    "A quiet corner at The Click Eatery",
-  ),
+  marigoldPhoto,
 ];
 
 /** Lazy background clips (web re-encodes in /web; posters extracted from originals). */
 export const featureClip = clip(
-  "clip-01.mp4",
-  "clip-01.jpg",
+  "clip-02.mp4",
+  "clip-02.jpg",
   540,
   960,
-  "The valley moving outside The Click Eatery",
+  "The valley seen from a table at The Click Eatery",
 );
 
-/** Portrait pair of scenic clips — the beauty of the place. */
+/** Portrait pair — the deck at sunset and a plate from the kitchen. */
 export const beautyClips: EateryClip[] = [
-  clip(
-    "clip-02.mp4",
-    "clip-02.jpg",
-    540,
-    960,
-    "Scenery around The Click Eatery",
-  ),
   clip(
     "clip-03.mp4",
     "clip-03.jpg",
     480,
     768,
-    "Scenery around Shama, Bageshwar",
+    "Sunset from the eatery deck",
+  ),
+  clip(
+    "clip-01.mp4",
+    "clip-01.jpg",
+    540,
+    960,
+    "Biryani served at The Click Eatery",
   ),
 ];
 
@@ -177,5 +174,5 @@ export const wideClip = clip(
   "clip-06.jpg",
   960,
   540,
-  "A wide view of the hills around Shama",
+  "Marigolds in bloom outside The Click Eatery",
 );

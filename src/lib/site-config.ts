@@ -18,8 +18,7 @@ export const siteConfig = {
     { label: "Menu", href: "/restaurant/menu" },
     { label: "Our Story", href: "/about" },
     { label: "Visit", href: "/contact" },
-  ],
-  footer: {
+  ],  footer: {
     shopLinks: [
       { label: "All products", href: "/shop" },
       { label: "The Click Eatery", href: "/restaurant" },

@@ -9,8 +9,8 @@ import { VisitSection } from "@/components/eatery/VisitSection";
 import { getSiteUrl } from "@/lib/env";
 import { siteConfig } from "@/lib/site-config";
 
-const title = `${siteConfig.restaurantName} — A Table With a View`;
-const description = `A small hill kitchen in Shama, Bageshwar. Parathas, momos, maggi and thalis, served with the long view of the valley. Part of ${siteConfig.name}.`;
+const title = `${siteConfig.restaurantName} — Good Food, Great Views`;
+const description = `The Click Eatery in Shama, Bageshwar — tandoori momos, noodles, hearty mains, desserts, coffee, and tea, served with the long view of the valley. Part of ${siteConfig.name}.`;
 
 export const metadata: Metadata = {
   title,
@@ -31,12 +31,14 @@ function RestaurantJsonLd() {
     "@type": "Restaurant",
     name: siteConfig.restaurantName,
     description,
-    servesCuisine: ["Indian", "Hill food", "Snacks"],
+    servesCuisine: ["Indian", "Hill food", "Snacks", "Coffee"],
     priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Shama, Bageshwar",
+      streetAddress: "Shama Leeti Road, Shama Kapkote",
+      addressLocality: "Bageshwar",
       addressRegion: "Uttarakhand",
+      postalCode: "263633",
       addressCountry: "IN",
     },
     url: `${getSiteUrl()}/restaurant`,

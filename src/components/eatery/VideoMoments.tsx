@@ -1,13 +1,14 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import { Reveal } from "@/components/home/Reveal";
 import {
   beautyClips,
+  dayPhotos,
   featureClip,
-  wideClip,
   type EateryClip,
 } from "@/lib/eatery-media";
 import { cn } from "@/lib/utils";
@@ -165,15 +166,25 @@ export function VideoMoments() {
               ))}
             </div>
             <p className="mt-4 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ivory-100/40">
-              Scenes from around Shama · Bageshwar
+              Scenes from the deck and the table
             </p>
           </div>
         </Reveal>
 
         <Reveal>
-          <div className="relative mt-20 sm:mt-28">
-            <LazyClip clip={wideClip} className="aspect-[16/9] sm:aspect-[21/9]" />
-            <p className="pointer-events-none absolute inset-x-0 bottom-0 rounded-b-3xl bg-gradient-to-t from-forest-950/80 to-transparent p-6 pb-5 text-center font-serif text-xl italic tracking-[-0.02em] text-ivory-50 sm:text-2xl">
+          <div className="relative mt-20 overflow-hidden rounded-3xl border border-ivory-50/10 sm:mt-28">
+            <div className="relative aspect-[16/9] sm:aspect-[21/9]">
+              <Image
+                src={dayPhotos.evening.src}
+                alt={dayPhotos.evening.alt}
+                fill
+                sizes="(min-width: 1152px) 1088px, 92vw"
+                quality={82}
+                className="object-cover object-center"
+              />
+            </div>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/20 to-transparent" aria-hidden="true" />
+            <p className="absolute inset-x-0 bottom-0 p-6 pb-5 text-center font-serif text-xl italic tracking-[-0.02em] text-ivory-50 sm:p-8 sm:text-2xl">
               “Sit long. Talk much. The mountains are not going anywhere.”
             </p>
           </div>

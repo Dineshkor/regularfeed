@@ -138,9 +138,11 @@ export function SiteFooter() {
                 </a>
               ) : null}
             </address>
-            <p className="mt-5 text-[0.65rem] uppercase tracking-[0.18em] text-ivory-200/40">
-              FSSAI: {business.FSSAI_NUMBER ?? "—"}
-            </p>
+            {business.FSSAI_NUMBER ? (
+              <p className="mt-5 text-[0.65rem] uppercase tracking-[0.18em] text-ivory-200/40">
+                FSSAI: {business.FSSAI_NUMBER}
+              </p>
+            ) : null}
           </div>
         </div>
 

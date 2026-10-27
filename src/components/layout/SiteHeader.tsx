@@ -50,7 +50,7 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  const overHero = pathname === "/" && !scrolled;
+  const overHero = (pathname === "/" || pathname === "/shop") && !scrolled;
   const tone = overHero ? "light" : "dark";
 
   return (

@@ -293,6 +293,15 @@ export function defaultVariant(product: CatalogProduct): CatalogVariant {
   return inStock ?? product.variants[0];
 }
 
+export function filterCatalog(
+  products: CatalogProduct[],
+  categorySlug: string,
+): CatalogProduct[] {
+  return categorySlug === "all"
+    ? products
+    : products.filter((product) => product.categorySlug === categorySlug);
+}
+
 export function stockLabel(status: StockStatus): string {
   switch (status) {
     case "in_stock":

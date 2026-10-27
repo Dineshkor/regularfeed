@@ -4,8 +4,37 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
-const COUNT = 130;
-const COLOR = new THREE.Color("#e4b763");
+const COUNT = 72;
+const COLOR = new THREE.Color("#f0c878");
+
+/** Soft round sprite — raw points render as hard squares without it. */
+function createGlowTexture(): THREE.CanvasTexture {
+  const size = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+
+  if (ctx) {
+    const gradient = ctx.createRadialGradient(
+      size / 2,
+      size / 2,
+      0,
+      size / 2,
+      size / 2,
+      size / 2,
+    );
+    gradient.addColorStop(0, "rgba(255, 244, 210, 1)");
+    gradient.addColorStop(0.3, "rgba(240, 200, 120, 0.55)");
+    gradient.addColorStop(1, "rgba(240, 200, 120, 0)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, size, size);
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
 
 /** Deterministic PRNG so the mote field is stable across renders (pure). */
 function mulberry32(seed: number): () => number {
@@ -22,6 +51,7 @@ function mulberry32(seed: number): () => number {
 /** Drifting ember-like motes; one shared geometry, per-frame group motion. */
 function Motes() {
   const groupRef = useRef<THREE.Points>(null);
+  const glow = useMemo(() => createGlowTexture(), []);
 
   const { positions, sizes } = useMemo(() => {
     const rand = mulberry32(1349); // fixed seed keeps the mote field stable
@@ -57,11 +87,12 @@ function Motes() {
         <bufferAttribute attach="attributes-size" args={[sizes, 1]} />
       </bufferGeometry>
       <pointsMaterial
+        map={glow}
         color={COLOR}
-        size={0.088}
+        size={0.14}
         sizeAttenuation
         transparent
-        opacity={0.92}
+        opacity={0.62}
         depthWrite={false}
         blending={THREE.AdditiveBlending}
       />

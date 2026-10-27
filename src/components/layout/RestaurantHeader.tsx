@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { CartBadge } from "@/components/layout/CartBadge";
+import { MountainMark } from "@/components/brand/MountainMark";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -63,18 +64,13 @@ export function RestaurantHeader() {
             aria-label="The Click Eatery — section home"
             className="group inline-flex items-center gap-3"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-saffron-400/50 transition-transform duration-300 group-hover:-rotate-6">
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-saffron-400"
-                aria-hidden="true"
-              />
-            </span>
+            <MountainMark className="h-10 w-10 shrink-0 text-saffron-300 transition-transform duration-300 group-hover:-rotate-3" />
             <span className="flex flex-col">
-              <span className="font-serif text-xl italic leading-none tracking-[-0.02em] text-ivory-50">
-                The Click
+              <span className="font-serif text-xl leading-none tracking-[-0.03em] text-ivory-50">
+                The Click Eatery
               </span>
-              <span className="mt-1 text-[0.52rem] font-bold uppercase leading-none tracking-[0.34em] text-saffron-300">
-                Eatery
+              <span className="mt-1 text-[0.5rem] font-bold uppercase leading-none tracking-[0.28em] text-saffron-300">
+                A Himalaya Products table
               </span>
             </span>
           </Link>
@@ -85,7 +81,10 @@ export function RestaurantHeader() {
           className="hidden items-center gap-8 lg:flex"
         >
           {siteConfig.restaurantNav.map((item) => {
-            const active = pathname === item.href;
+            const active =
+              item.href === "/restaurant"
+                ? pathname === "/restaurant"
+                : pathname.startsWith(item.href);
 
             return (
               <Link
@@ -145,12 +144,13 @@ export function RestaurantHeader() {
       >
         <div className="flex min-h-dvh flex-col bg-forest-950 px-5 pb-8 pt-4 text-ivory-50 sm:px-8">
           <div className="flex items-center justify-between">
-            <span className="flex flex-col">
-              <span className="font-serif text-xl italic leading-none">
-                The Click
-              </span>
-              <span className="mt-1 text-[0.52rem] font-bold uppercase leading-none tracking-[0.34em] text-saffron-300">
-                Eatery
+            <span className="flex items-center gap-3">
+              <MountainMark className="h-9 w-9 text-saffron-300" />
+              <span className="flex flex-col">
+                <span className="font-serif text-xl leading-none">The Click Eatery</span>
+                <span className="mt-1 text-[0.5rem] font-bold uppercase leading-none tracking-[0.28em] text-saffron-300">
+                  A Himalaya Products table
+                </span>
               </span>
             </span>
             <button

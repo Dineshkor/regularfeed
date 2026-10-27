@@ -8,10 +8,21 @@ import { useState } from "react";
 
 import { Reveal } from "@/components/home/Reveal";
 import { buttonStyles } from "@/components/ui/Button";
-import { formatInr } from "@/lib/catalog";
 import { categoryPhotos } from "@/lib/eatery-media";
-import { eateryMenu } from "@/lib/eatery-menu";
+import { eateryMenu, menuItemPrice } from "@/lib/eatery-menu";
 import { cn } from "@/lib/utils";
+
+const previewSlugs = [
+  "momos",
+  "noodles-fried-rice",
+  "protein-gravy",
+  "hot-beverages",
+  "cold-beverages",
+];
+const previewMenu = previewSlugs.flatMap((slug) => {
+  const category = eateryMenu.find((entry) => entry.slug === slug);
+  return category ? [category] : [];
+});
 
 /**
  * Menu preview styled like a printed menu card on the dark canvas: category
@@ -20,12 +31,12 @@ import { cn } from "@/lib/utils";
  * at /restaurant/menu.
  */
 export function MenuPreview() {
-  const [activeSlug, setActiveSlug] = useState(eateryMenu[0].slug);
+  const [activeSlug, setActiveSlug] = useState(previewMenu[0].slug);
   const reducedMotion = useReducedMotion();
 
   const active =
-    eateryMenu.find((category) => category.slug === activeSlug) ??
-    eateryMenu[0];
+    previewMenu.find((category) => category.slug === activeSlug) ??
+    previewMenu[0];
   const photo = categoryPhotos[active.slug];
 
   return (
@@ -49,12 +60,13 @@ export function MenuPreview() {
             From the kitchen
           </p>
           <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-[1.02] tracking-[-0.04em] sm:text-5xl">
-            A short menu,{" "}
-            <span className="italic text-terracotta-600">cooked slow.</span>
+            A full menu,{" "}
+            <span className="italic text-terracotta-600">made for the hills.</span>
           </h2>
           <p className="mt-5 max-w-xl text-[0.95rem] leading-8 text-stone-600">
-            Everything is made to order in our small kitchen. If the garden
-            gave something good, ask for the special.
+            From roadside snacks to slow gravies, tandoori momos, desserts, and
+            something warm for the view. Explore a few favourites here or open
+            the complete menu.
           </p>
         </Reveal>
 
@@ -65,7 +77,7 @@ export function MenuPreview() {
             aria-label="Menu categories"
             className="mt-10 flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
           >
-            {eateryMenu.map((category) => {
+            {previewMenu.map((category) => {
               const isActive = category.slug === activeSlug;
 
               return (
@@ -100,7 +112,7 @@ export function MenuPreview() {
               aria-label="Menu categories"
               className="hidden border-b border-forest-900/10 lg:flex lg:gap-7"
             >
-              {eateryMenu.map((category) => {
+              {previewMenu.map((category) => {
                 const isActive = category.slug === activeSlug;
 
                 return (
@@ -167,8 +179,8 @@ export function MenuPreview() {
                         aria-hidden="true"
                       />
 
-                      <span className="shrink-0 font-serif text-lg text-terracotta-700 sm:text-xl">
-                        {formatInr(item.priceInr)}
+                      <span className="max-w-[9rem] shrink-0 text-right font-serif text-base leading-6 text-terracotta-700 sm:max-w-none sm:text-xl">
+                        {menuItemPrice(item)}
                       </span>
                     </div>
 
