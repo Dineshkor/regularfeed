@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { ProductCard } from "@/components/shop/ProductCard";
 import {
@@ -12,22 +12,60 @@ import {
 } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
-export function ShopExplorer({ products = catalogProducts }: { products?: CatalogProduct[] }) {
-  const [activeCategory, setActiveCategory] = useState("all");
+export function ShopExplorer({
+  products = catalogProducts,
+  initialCategory = "all",
+}: {
+  products?: CatalogProduct[];
+  initialCategory?: string;
+}) {
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
+  const chipStripRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const visibleProducts = filterCatalog(products, activeCategory);
+
+  useEffect(() => {
+    const strip = chipStripRef.current;
+    const chip = strip?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!strip || !chip) return;
+    const chipLeft =
+      chip.getBoundingClientRect().left -
+      strip.getBoundingClientRect().left +
+      strip.scrollLeft;
+    const left = chipLeft - (strip.clientWidth - chip.offsetWidth) / 2;
+    strip.scrollTo({
+      left: Math.max(0, left),
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  }, [activeCategory, reducedMotion]);
+
+  function selectCategory(slug: string) {
+    setActiveCategory(slug);
+    const url = new URL(window.location.href);
+    if (slug === "all") {
+      url.searchParams.delete("category");
+    } else {
+      url.searchParams.set("category", slug);
+    }
+    window.history.replaceState(null, "", url);
+  }
 
   return (
     <section aria-labelledby="pantry-heading">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 border-t border-forest-900/15 py-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="eyebrow text-terracotta-700">The pantry · {products.length} provisions</p>
+            <p className="eyebrow text-terracotta-700">
+              The pantry ·{" "}
+              {activeCategory === "all"
+                ? `${products.length} provisions`
+                : `${visibleProducts.length} of ${products.length} provisions`}
+            </p>
             <h2 id="pantry-heading" className="mt-3 font-serif text-4xl leading-none tracking-[-0.045em] sm:text-5xl">
               Choose your <span className="italic text-terracotta-600">corner of the hills.</span>
             </h2>
           </div>
-          <div className="flex max-w-full gap-2 overflow-x-auto pb-2 lg:max-w-[58%] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter products by category">
+          <div ref={chipStripRef} className="flex max-w-full gap-2 overflow-x-auto pb-2 lg:max-w-[62%] lg:flex-wrap lg:justify-end lg:overflow-visible lg:pb-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter products by category">
             {[{ slug: "all", name: "All provisions" }, ...catalogCategories].map((category) => {
               const active = activeCategory === category.slug;
               return (
@@ -35,7 +73,7 @@ export function ShopExplorer({ products = catalogProducts }: { products?: Catalo
                   key={category.slug}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setActiveCategory(category.slug)}
+                  onClick={() => selectCategory(category.slug)}
                   className={cn(
                     "h-10 shrink-0 cursor-pointer rounded-full border px-4 text-[0.62rem] font-bold uppercase tracking-[0.13em] transition-colors",
                     active

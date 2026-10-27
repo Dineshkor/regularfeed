@@ -1,36 +1,62 @@
 import { ArrowDown, ArrowUpRight, PackageCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { ProductArt } from "@/components/home/ProductArt";
 import { ShopExplorer } from "@/components/shop/ShopExplorer";
 import { buttonStyles } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import {
-  catalogProducts,
+  bestSellerSlugs,
+  catalogCategories,
   defaultVariant,
   formatInr,
+  productsBySlugs,
 } from "@/lib/catalog";
+import { categoryTint } from "@/lib/category-tints";
 import { siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Shop Hill Provisions",
   description:
-    "Shop small-batch Bageshwar honey, millets, hill rajma, timur, buransh, and mountain tea from Himalaya Products in Shama.",
+    "Shop small-batch Bageshwar honey, ghee, gahat dal, hill rajma, mandua, pickles, chutneys, timur, buransh, and mountain tea from Himalaya Products in Shama.",
   alternates: { canonical: "/shop" },
   openGraph: {
     title: "The Hill Pantry · Himalaya Products",
-    description: "Honey, millets, pulses, spices, and tea from around Shama, Bageshwar.",
+    description:
+      "Honey, ghee, dals, millets, pickles, chutneys, spices, and tea from around Shama, Bageshwar.",
     url: "/shop",
     type: "website",
   },
 };
 
-const featured = ["wild-forest-honey", "pahadi-rajma", "buransh-squash"]
-  .map((slug) => catalogProducts.find((product) => product.slug === slug))
-  .filter((product) => product !== undefined);
+const featured = productsBySlugs(bestSellerSlugs.slice(0, 3));
 
-export default function ShopPage() {
+async function ShopFromSearch({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const requested = Array.isArray(params.category)
+    ? params.category[0]
+    : params.category;
+  const initialCategory =
+    catalogCategories.find((category) => category.slug === requested)?.slug ??
+    "all";
+
+  return (
+    <ShopExplorer key={initialCategory} initialCategory={initialCategory} />
+  );
+}
+
+export default async function ShopPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string | string[] }>;
+}) {
   return (
     <div className="bg-ivory-100 text-forest-950">
       <header className="relative isolate overflow-hidden bg-forest-950 pb-16 pt-32 text-ivory-50 sm:pb-20 sm:pt-40">
@@ -52,7 +78,7 @@ export default function ShopPage() {
               <span className="block pl-[0.45em] italic text-saffron-300">pantry.</span>
             </h1>
             <p className="hero-reveal mt-8 max-w-lg text-base leading-8 text-ivory-100/75" style={{ animationDelay: "120ms" }}>
-              Honey from forest ridges, mandua from field rows, and spices dried in the mountain air. Real provisions from around Shama, packed close to home.
+              Forest honey and hill ghee, gahat and rajma from field rows, pickles and chutneys cured the Kumaoni way. Real provisions from around Shama, packed close to home.
             </p>
             <div className="hero-reveal mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "200ms" }}>
               <Link href="#collection" className={buttonStyles({ variant: "saffron", size: "lg" })}>
@@ -82,7 +108,7 @@ export default function ShopPage() {
               return (
                 <div key={product.id} className={`hero-reveal absolute ${layout}`} style={{ animationDelay: `${180 + index * 110}ms` }}>
                   <div className="relative overflow-hidden rounded-[1.4rem] border border-ivory-50/20 bg-ivory-100 p-4 text-forest-950 shadow-[0_28px_70px_-25px_rgba(0,0,0,0.55)] sm:p-5">
-                    <div className="flex h-32 items-center justify-center rounded-xl bg-forest-100/55 sm:h-40">
+                    <div className={cn("flex h-32 items-center justify-center rounded-xl sm:h-40", categoryTint(product.categorySlug))}>
                       <ProductArt slug={product.slug} name={product.name} className="h-full w-auto py-3" />
                     </div>
                     <div className="mt-3 flex items-end justify-between gap-2">
@@ -104,7 +130,9 @@ export default function ShopPage() {
       </header>
 
       <div id="collection" className="scroll-mt-20 pt-8">
-        <ShopExplorer />
+        <Suspense fallback={<ShopExplorer />}>
+          <ShopFromSearch searchParams={searchParams} />
+        </Suspense>
       </div>
 
       <Container className="pb-24">

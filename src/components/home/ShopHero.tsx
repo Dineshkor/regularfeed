@@ -16,10 +16,13 @@ import {
 } from "@/lib/catalog";
 import { marigoldPhoto } from "@/lib/eatery-media";
 
-const heroSlugs = ["wild-forest-honey", "pahadi-rajma", "timur-pepper"];
+const heroSlugs = ["gahat-dal", "galgal-pickle", "pahadi-ghee"];
 const heroProducts = heroSlugs
   .map((slug) => catalogProducts.find((product) => product.slug === slug))
   .filter((product) => product !== undefined);
+const shelfFavourite = catalogProducts.find(
+  (product) => product.slug === "wild-forest-honey",
+);
 
 const positions = [
   "left-[8%] top-[3%] w-[58%] rotate-[-6deg] z-20",
@@ -36,8 +39,9 @@ export function ShopHero() {
   });
   const sceneY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
   const shelfY = useTransform(scrollYProgress, [0, 1], [0, -46]);
-  const honey = heroProducts[0];
-  const honeyVariant = honey ? defaultVariant(honey) : null;
+  const shelfVariant = shelfFavourite
+    ? defaultVariant(shelfFavourite)
+    : null;
 
   return (
     <section
@@ -94,7 +98,7 @@ export function ShopHero() {
             transition={{ duration: 0.65, delay: 0.32 }}
             className="mt-7 max-w-md text-[0.95rem] leading-8 text-ivory-100/72"
           >
-            Small-batch honey, mandua, hill rajma, and mountain spices—chosen in Bageshwar, packed close to home, and sent to your kitchen.
+            Small-batch honey and hill ghee, gahat dal and rajma, pickles and chutneys put up the Kumaoni way—chosen in Bageshwar, packed close to home, and sent to your kitchen.
           </motion.p>
 
           <motion.div
@@ -112,17 +116,17 @@ export function ShopHero() {
             </Link>
           </motion.div>
 
-          {honey && honeyVariant ? (
+          {shelfFavourite && shelfVariant ? (
             <motion.div
               initial={reducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.58 }}
               className="mt-8 flex items-center gap-4 border-t border-ivory-50/15 pt-5"
             >
-              <span className="text-[0.6rem] font-bold uppercase tracking-[0.17em] text-ivory-100/45">Shelf favourite</span>
-              <span className="text-sm font-semibold text-ivory-50">{honey.name}</span>
-              <span className="font-serif text-base text-saffron-300">{formatInr(honeyVariant.priceInr)}</span>
-              <QuickAddButton variantId={honeyVariant.id} productName={honey.name} stockStatus={honeyVariant.stockStatus} className="ml-auto bg-ivory-50 text-forest-950 hover:bg-saffron-300" />
+              <span className="hidden text-[0.6rem] font-bold uppercase tracking-[0.17em] text-ivory-100/45 sm:inline">Shelf favourite</span>
+              <span className="text-sm font-semibold text-ivory-50">{shelfFavourite.name}</span>
+              <span className="font-serif text-base text-saffron-300">{formatInr(shelfVariant.priceInr)}</span>
+              <QuickAddButton variantId={shelfVariant.id} productName={shelfFavourite.name} stockStatus={shelfVariant.stockStatus} className="ml-auto bg-ivory-50 text-forest-950 hover:bg-saffron-300" />
             </motion.div>
           ) : null}
         </div>

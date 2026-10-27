@@ -12,29 +12,15 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 
-import { CategoryMotif } from "@/components/home/CategoryMotif";
+import { BestSellers } from "@/components/home/BestSellers";
+import { PantryIndex } from "@/components/home/PantryIndex";
 import { Reveal } from "@/components/home/Reveal";
+import { SeasonShelf } from "@/components/home/SeasonShelf";
 import { ShopHero } from "@/components/home/ShopHero";
-import { ProductCard } from "@/components/shop/ProductCard";
 import { buttonStyles } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import {
-  catalogCategories,
-  catalogProducts,
-  featuredProductSlugs,
-  marqueeWords,
-  type CatalogCategory,
-  type CatalogProduct,
-} from "@/lib/catalog";
+import { marqueeWords } from "@/lib/catalog";
 import { dayPhotos } from "@/lib/eatery-media";
-import { cn } from "@/lib/utils";
-
-const categoryTints: Record<string, string> = {
-  "hill-honey": "bg-saffron-200/70",
-  "millets-pulses": "bg-forest-100",
-  "spices-masalas": "bg-terracotta-300/40",
-  "teas-beverages": "bg-ivory-200",
-};
 
 const steps: { icon: LucideIcon; title: string; description: string }[] = [
   {
@@ -109,69 +95,6 @@ function SectionHeader({ eyebrow, title, link }: { eyebrow: string; title: strin
         </Link>
       ) : null}
     </div>
-  );
-}
-
-function CategoryCards() {
-  return (
-    <section id="pantry" aria-label="Shop by category" className="scroll-mt-20 py-20 sm:py-28">
-      <Container>
-        <Reveal>
-          <SectionHeader eyebrow="Four corners of the pantry" title="Choose how the hills come home." link={{ href: "/shop", label: "Browse all provisions" }} />
-        </Reveal>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {catalogCategories.map((category: CatalogCategory, index) => {
-            const count = catalogProducts.filter((product) => product.categorySlug === category.slug).length;
-            return (
-              <Reveal key={category.slug} delay={index * 0.06}>
-                <Link href="/shop" className={cn("group relative flex h-full min-h-[21rem] flex-col justify-between overflow-hidden rounded-[1.6rem] border border-forest-900/10 p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-soft", categoryTints[category.slug])}>
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-forest-900/45">Shelf 0{index + 1}</span>
-                    <CategoryMotif slug={category.slug} className="h-14 w-14 text-forest-800/65 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" />
-                  </div>
-                  <div>
-                    <p className="font-hindi text-sm text-terracotta-800">{category.nameHi}</p>
-                    <h3 className="mt-1 font-serif text-[1.8rem] leading-[1.02] tracking-[-0.04em] text-forest-950">{category.name}</h3>
-                    <p className="mt-3 text-[0.82rem] leading-6 text-stone-600">{category.blurb}</p>
-                    <div className="mt-5 flex items-center justify-between border-t border-forest-900/15 pt-4">
-                      <span className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-stone-500">{count} {count === 1 ? "provision" : "provisions"}</span>
-                      <ArrowUpRight className="h-4 w-4 text-forest-800 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.8} aria-hidden="true" />
-                    </div>
-                  </div>
-                </Link>
-              </Reveal>
-            );
-          })}
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-function FeaturedProducts() {
-  const featured = featuredProductSlugs
-    .map((slug) => catalogProducts.find((product) => product.slug === slug))
-    .filter((product): product is CatalogProduct => Boolean(product));
-
-  return (
-    <section aria-label="Featured products" className="border-y border-forest-900/10 bg-ivory-50 py-20 sm:py-28">
-      <Container>
-        <Reveal>
-          <SectionHeader eyebrow="This week's pantry" title="Picked for the journey home." link={{ href: "/shop", label: "Open the shop" }} />
-        </Reveal>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((product, index) => (
-            <Reveal key={product.slug} delay={(index % 4) * 0.06} className="h-full">
-              <ProductCard product={product} index={index} />
-            </Reveal>
-          ))}
-        </div>
-        <Reveal>
-          <p className="mt-7 text-[0.78rem] leading-6 text-stone-500">Prices show the smallest pack. Stock and seasonal items change with the hills.</p>
-        </Reveal>
-      </Container>
-    </section>
   );
 }
 
@@ -349,8 +272,9 @@ export default function HomePage() {
     <>
       <ShopHero />
       <MarqueeStrip />
-      <CategoryCards />
-      <FeaturedProducts />
+      <PantryIndex />
+      <BestSellers />
+      <SeasonShelf />
       <EateryInterlude />
       <StorySection />
       <HowOrderingWorks />

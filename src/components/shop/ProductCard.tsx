@@ -9,14 +9,8 @@ import {
   stockLabel,
   type CatalogProduct,
 } from "@/lib/catalog";
+import { categoryTint } from "@/lib/category-tints";
 import { cn } from "@/lib/utils";
-
-const categoryTints: Record<string, string> = {
-  "hill-honey": "bg-saffron-200/70",
-  "millets-pulses": "bg-forest-100",
-  "spices-masalas": "bg-terracotta-300/45",
-  "teas-beverages": "bg-ivory-200",
-};
 
 export function ProductCard({
   product,
@@ -37,7 +31,7 @@ export function ProductCard({
         className,
       )}
     >
-      <div className={cn("relative min-h-64 flex-1 overflow-hidden border-b border-forest-900/10 p-7", categoryTints[product.categorySlug] ?? "bg-ivory-200")}>
+      <div className={cn("relative min-h-64 flex-1 overflow-hidden border-b border-forest-900/10 p-7", categoryTint(product.categorySlug))}>
         <div className="relative z-10 flex items-start justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             {product.isSeasonal ? (

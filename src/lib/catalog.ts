@@ -42,36 +42,321 @@ export type CatalogProduct = {
 
 export const catalogCategories: CatalogCategory[] = [
   {
+    id: "66666666-6666-4666-8666-666666666661",
+    slug: "dals-pulses",
+    name: "Dals & Pulses",
+    nameHi: "दालें",
+    blurb: "Gahat, bhatt, and rajma from hill field rows.",
+  },
+  {
+    id: "22222222-2222-4222-8222-222222222222",
+    slug: "millets-grains",
+    name: "Millets & Grains",
+    nameHi: "मिलेट्स और अनाज",
+    blurb: "Mandua, jhangora, and grains ground close to home.",
+  },
+  {
+    id: "66666666-6666-4666-8666-666666666662",
+    slug: "ghee-dairy",
+    name: "Ghee",
+    nameHi: "घी",
+    blurb: "Slow-simmered hill ghee, poured warm into glass jars.",
+  },
+  {
+    id: "66666666-6666-4666-8666-666666666663",
+    slug: "pickles-preserves",
+    name: "Pickles",
+    nameHi: "अचार",
+    blurb: "Galgal, lingdi, and jars cured in hill sun and mustard oil.",
+  },
+  {
+    id: "66666666-6666-4666-8666-666666666664",
+    slug: "chutneys-condiments",
+    name: "Chutneys",
+    nameHi: "चटनी",
+    blurb: "Bhangjeera, timur, and small-batch condiments for the plate.",
+  },
+  {
     id: "11111111-1111-4111-8111-111111111111",
     slug: "hill-honey",
     name: "Hill Honey",
     nameHi: "पहाड़ी शहद",
-    blurb: "Small-batch honey from the forest ridges around Bageshwar.",
-  },
-  {
-    id: "22222222-2222-4222-8222-222222222222",
-    slug: "millets-pulses",
-    name: "Millets & Pulses",
-    nameHi: "मिलेट्स और दालें",
-    blurb: "Mandua, millets, and hill rajma from Kumaon field rows.",
+    blurb: "Forest and rhododendron honey, bottled raw.",
   },
   {
     id: "33333333-3333-4333-8333-333333333333",
     slug: "spices-masalas",
     name: "Spices & Masalas",
     nameHi: "मसाले",
-    blurb: "Timur and hill spices, sun-dried and ground in small lots.",
+    blurb: "Timur and jakhiya, dried and stored in small lots.",
   },
   {
     id: "44444444-4444-4444-8444-444444444444",
     slug: "teas-beverages",
     name: "Teas & Beverages",
     nameHi: "चाय और पेय",
-    blurb: "Mountain tea blends and seasonal buransh squash.",
+    blurb: "Mountain tea and buransh squash, made in season.",
   },
 ];
 
 export const catalogProducts: CatalogProduct[] = [
+  {
+    id: "10000000-0000-4000-8000-000000000008",
+    slug: "gahat-dal",
+    name: "Gahat Dal",
+    nameHi: "गहत की दाल",
+    tagline: "Horse gram for a slow, warming dal.",
+    categorySlug: "dals-pulses",
+    origin: "Kumaon, Uttarakhand",
+    isSeasonal: false,
+    seasonNote: null,
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000015",
+        label: "500 g",
+        priceInr: 189,
+        stockStatus: "in_stock",
+      },
+      {
+        id: "11000000-0000-4000-8000-000000000016",
+        label: "1 kg",
+        priceInr: 349,
+        stockStatus: "in_stock",
+      },
+    ],
+  },
+  {
+    id: "10000000-0000-4000-8000-000000000009",
+    slug: "bhatt-dal",
+    name: "Bhatt Dal",
+    nameHi: "भट्ट की दाल",
+    tagline: "Black soybean, cooked dark and slow like a hill dal.",
+    categorySlug: "dals-pulses",
+    origin: "Kumaon, Uttarakhand",
+    isSeasonal: false,
+    seasonNote: null,
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000017",
+        label: "500 g",
+        priceInr: 199,
+        stockStatus: "in_stock",
+      },
+      {
+        id: "11000000-0000-4000-8000-000000000018",
+        label: "1 kg",
+        priceInr: 369,
+        stockStatus: "in_stock",
+      },
+    ],
+  },
+  {
+    id: "10000000-0000-4000-8000-000000000004",
+    slug: "pahadi-rajma",
+    name: "Pahadi Rajma",
+    nameHi: "पहाड़ी राजमा",
+    tagline: "Plump red beans grown in hill fields. Slow-cook them.",
+    categorySlug: "dals-pulses",
+    origin: "Bageshwar, Uttarakhand",
+    isSeasonal: false,
+    seasonNote: null,
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000007",
+        label: "500 g",
+        priceInr: 199,
+        stockStatus: "in_stock",
+      },
+      {
+        id: "11000000-0000-4000-8000-000000000008",
+        label: "1 kg",
+        priceInr: 349,
+        stockStatus: "in_stock",
+      },
+    ],
+  },
+  {
+    id: "10000000-0000-4000-8000-000000000002",
+    slug: "himalayan-millet-mix",
+    name: "Himalayan Millet Mix",
+    nameHi: "हिमालयी मिलेट मिक्स",
+    tagline: "Ready to cook — porridge, rotis, or a simple khichdi.",
+    categorySlug: "millets-grains",
+    origin: "Kumaon, Uttarakhand",
+    isSeasonal: false,
+    seasonNote: null,
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000003",
+        label: "500 g",
+        priceInr: 249,
+        stockStatus: "in_stock",
+      },
+      {
+        id: "11000000-0000-4000-8000-000000000004",
+        label: "1 kg",
+        priceInr: 449,
+        stockStatus: "in_stock",
+      },
+    ],
+  },
+  {
+    id: "10000000-0000-4000-8000-000000000003",
+    slug: "mandua-flour",
+    name: "Mandua Flour",
+    nameHi: "मंडुआ आटा",
+    tagline: "Stone-ground finger millet for hearty rotis.",
+    categorySlug: "millets-grains",
+    origin: "Kumaon, Uttarakhand",
+    isSeasonal: false,
+    seasonNote: null,
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000005",
+        label: "500 g",
+        priceInr: 149,
+        stockStatus: "in_stock",
+      },
+      {
+        id: "11000000-0000-4000-8000-000000000006",
+        label: "1 kg",
+        priceInr: 279,
+        stockStatus: "in_stock",
+      },
+    ],
+  },
+  {
+    id: "10000000-0000-4000-8000-000000000010",
+    slug: "jhangora",
+    name: "Jhangora",
+    nameHi: "झंगोरा",
+    tagline: "Barnyard millet for kheer, rotis, and soft bakes.",
+    categorySlug: "millets-grains",
+    origin: "Kumaon, Uttarakhand",
+    isSeasonal: false,
+    seasonNote: null,
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000019",
+        label: "500 g",
+        priceInr: 169,
+        stockStatus: "in_stock",
+      },
+      {
+        id: "11000000-0000-4000-8000-000000000020",
+        label: "1 kg",
+        priceInr: 319,
+        stockStatus: "in_stock",
+      },
+    ],
+  },
+  {
+    id: "10000000-0000-4000-8000-000000000011",
+    slug: "pahadi-ghee",
+    name: "Pahadi Ghee",
+    nameHi: "पहाड़ी घी",
+    tagline: "Cultured hill ghee, simmered low and poured warm.",
+    categorySlug: "ghee-dairy",
+    origin: "Bageshwar hills, Uttarakhand",
+    isSeasonal: false,
+    seasonNote: null,
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000021",
+        label: "250 ml",
+        priceInr: 499,
+        stockStatus: "in_stock",
+      },
+      {
+        id: "11000000-0000-4000-8000-000000000022",
+        label: "500 ml",
+        priceInr: 949,
+        stockStatus: "in_stock",
+      },
+    ],
+  },
+  {
+    id: "10000000-0000-4000-8000-000000000012",
+    slug: "galgal-pickle",
+    name: "Galgal Pickle",
+    nameHi: "गलगल का अचार",
+    tagline: "Hill lemon and chilli, cured in mustard oil and sun.",
+    categorySlug: "pickles-preserves",
+    origin: "Kumaon, Uttarakhand",
+    isSeasonal: false,
+    seasonNote: null,
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000023",
+        label: "400 g",
+        priceInr: 249,
+        stockStatus: "in_stock",
+      },
+      {
+        id: "11000000-0000-4000-8000-000000000024",
+        label: "800 g",
+        priceInr: 449,
+        stockStatus: "in_stock",
+      },
+    ],
+  },
+  {
+    id: "10000000-0000-4000-8000-000000000013",
+    slug: "lingdi-pickle",
+    name: "Lingdi Pickle",
+    nameHi: "लिंगड़ी का अचार",
+    tagline: "Fiddlehead fern pickle, put up while the monsoon lasts.",
+    categorySlug: "pickles-preserves",
+    origin: "Bageshwar, Uttarakhand",
+    isSeasonal: true,
+    seasonNote: "Made in the monsoon, while the fern is still curled. Small lots only.",
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000025",
+        label: "400 g",
+        priceInr: 299,
+        stockStatus: "low",
+      },
+    ],
+  },
+  {
+    id: "10000000-0000-4000-8000-000000000014",
+    slug: "bhangjeera-chutney",
+    name: "Bhangjeera Chutney",
+    nameHi: "भंगजीरा चटनी",
+    tagline: "Hemp seed chutney, nutty and a little smoky.",
+    categorySlug: "chutneys-condiments",
+    origin: "Kumaon, Uttarakhand",
+    isSeasonal: false,
+    seasonNote: null,
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000026",
+        label: "200 g",
+        priceInr: 199,
+        stockStatus: "in_stock",
+      },
+    ],
+  },
+  {
+    id: "10000000-0000-4000-8000-000000000015",
+    slug: "timur-chutney",
+    name: "Timur Chutney",
+    nameHi: "तिमूर की चटनी",
+    tagline: "Timur and tomato, sharp with mountain citrus.",
+    categorySlug: "chutneys-condiments",
+    origin: "Kumaon, Uttarakhand",
+    isSeasonal: false,
+    seasonNote: null,
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000027",
+        label: "200 g",
+        priceInr: 219,
+        stockStatus: "in_stock",
+      },
+    ],
+  },
   {
     id: "10000000-0000-4000-8000-000000000001",
     slug: "wild-forest-honey",
@@ -98,77 +383,27 @@ export const catalogProducts: CatalogProduct[] = [
     ],
   },
   {
-    id: "10000000-0000-4000-8000-000000000002",
-    slug: "himalayan-millet-mix",
-    name: "Himalayan Millet Mix",
-    nameHi: "हिमालयी मिलेट मिक्स",
-    tagline: "Ready to cook — porridge, rotis, or a simple khichdi.",
-    categorySlug: "millets-pulses",
-    origin: "Kumaon, Uttarakhand",
-    isSeasonal: false,
-    seasonNote: null,
+    id: "10000000-0000-4000-8000-000000000016",
+    slug: "buransh-honey",
+    name: "Buransh Honey",
+    nameHi: "बुरांश शहद",
+    tagline: "Light spring honey from rhododendron country.",
+    categorySlug: "hill-honey",
+    origin: "Bageshwar hills, Uttarakhand",
+    isSeasonal: true,
+    seasonNote: "Bottled after the rhododendron bloom. A small spring batch.",
     variants: [
       {
-        id: "11000000-0000-4000-8000-000000000003",
-        label: "500 g",
-        priceInr: 249,
-        stockStatus: "in_stock",
-      },
-      {
-        id: "11000000-0000-4000-8000-000000000004",
-        label: "1 kg",
+        id: "11000000-0000-4000-8000-000000000028",
+        label: "250 g",
         priceInr: 449,
         stockStatus: "in_stock",
       },
-    ],
-  },
-  {
-    id: "10000000-0000-4000-8000-000000000003",
-    slug: "mandua-flour",
-    name: "Mandua Flour",
-    nameHi: "मंडुआ आटा",
-    tagline: "Stone-ground finger millet for hearty rotis.",
-    categorySlug: "millets-pulses",
-    origin: "Kumaon, Uttarakhand",
-    isSeasonal: false,
-    seasonNote: null,
-    variants: [
       {
-        id: "11000000-0000-4000-8000-000000000005",
+        id: "11000000-0000-4000-8000-000000000029",
         label: "500 g",
-        priceInr: 149,
-        stockStatus: "in_stock",
-      },
-      {
-        id: "11000000-0000-4000-8000-000000000006",
-        label: "1 kg",
-        priceInr: 279,
-        stockStatus: "in_stock",
-      },
-    ],
-  },
-  {
-    id: "10000000-0000-4000-8000-000000000004",
-    slug: "pahadi-rajma",
-    name: "Pahadi Rajma",
-    nameHi: "पहाड़ी राजमा",
-    tagline: "Plump red beans grown in hill fields. Slow-cook them.",
-    categorySlug: "millets-pulses",
-    origin: "Bageshwar, Uttarakhand",
-    isSeasonal: false,
-    seasonNote: null,
-    variants: [
-      {
-        id: "11000000-0000-4000-8000-000000000007",
-        label: "500 g",
-        priceInr: 199,
-        stockStatus: "in_stock",
-      },
-      {
-        id: "11000000-0000-4000-8000-000000000008",
-        label: "1 kg",
-        priceInr: 349,
-        stockStatus: "in_stock",
+        priceInr: 799,
+        stockStatus: "low",
       },
     ],
   },
@@ -194,6 +429,31 @@ export const catalogProducts: CatalogProduct[] = [
         label: "100 g",
         priceInr: 249,
         stockStatus: "low",
+      },
+    ],
+  },
+  {
+    id: "10000000-0000-4000-8000-000000000017",
+    slug: "jakhiya",
+    name: "Jakhiya",
+    nameHi: "जखिया",
+    tagline: "Wild mustard seeds that crackle in hot ghee.",
+    categorySlug: "spices-masalas",
+    origin: "Kumaon, Uttarakhand",
+    isSeasonal: false,
+    seasonNote: null,
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000030",
+        label: "50 g",
+        priceInr: 129,
+        stockStatus: "in_stock",
+      },
+      {
+        id: "11000000-0000-4000-8000-000000000031",
+        label: "100 g",
+        priceInr: 229,
+        stockStatus: "in_stock",
       },
     ],
   },
@@ -249,12 +509,19 @@ export const catalogProducts: CatalogProduct[] = [
   },
 ];
 
-/** Slugs featured on the home page, in display order. */
-export const featuredProductSlugs = [
+/** Slugs ranked on the home page's best-seller board, in display order. */
+export const bestSellerSlugs = [
   "wild-forest-honey",
-  "pahadi-rajma",
-  "timur-pepper",
+  "pahadi-ghee",
+  "galgal-pickle",
+  "gahat-dal",
+] as const;
+
+/** Seasonal products shown on the home page's short shelf, in display order. */
+export const seasonalProductSlugs = [
   "buransh-squash",
+  "lingdi-pickle",
+  "buransh-honey",
 ] as const;
 
 /** Restaurant menu highlights shown in the home page teaser. Mirrors seed.sql. */
@@ -267,12 +534,14 @@ export const menuHighlights = [
 
 /** English + Hindi word pairs for the home page marquee. */
 export const marqueeWords = [
-  { en: "Hill honey", hi: "शहद" },
+  { en: "Wild forest honey", hi: "शहद" },
+  { en: "Pahadi ghee", hi: "घी" },
+  { en: "Gahat dal", hi: "गहत" },
   { en: "Mandua flour", hi: "मंडुआ" },
+  { en: "Galgal pickle", hi: "अचार" },
+  { en: "Bhangjeera chutney", hi: "चटनी" },
   { en: "Timur pepper", hi: "तिमूर" },
-  { en: "Pahadi rajma", hi: "राजमा" },
   { en: "Buransh squash", hi: "बुरांश" },
-  { en: "Masala chai", hi: "चाय" },
 ] as const;
 
 const inrFormatter = new Intl.NumberFormat("en-IN", {
@@ -300,6 +569,13 @@ export function filterCatalog(
   return categorySlug === "all"
     ? products
     : products.filter((product) => product.categorySlug === categorySlug);
+}
+
+/** Resolve a curated slug list to products, skipping any that no longer exist. */
+export function productsBySlugs(slugs: readonly string[]): CatalogProduct[] {
+  return slugs
+    .map((slug) => catalogProducts.find((product) => product.slug === slug))
+    .filter((product): product is CatalogProduct => Boolean(product));
 }
 
 export function stockLabel(status: StockStatus): string {

@@ -13,8 +13,10 @@ describe("catalog", () => {
     const before = catalogProducts.length;
     const result = catalogModule.filterCatalog(catalogProducts, "hill-honey");
 
-    expect(result).toHaveLength(1);
-    expect(result[0].slug).toBe("wild-forest-honey");
+    expect(result.map((product) => product.slug).sort()).toEqual([
+      "buransh-honey",
+      "wild-forest-honey",
+    ]);
     expect(catalogProducts).toHaveLength(before);
   });
 
@@ -31,5 +33,28 @@ describe("catalog", () => {
       (product) => product.slug === "buransh-squash",
     );
     expect(buransh && defaultVariant(buransh).stockStatus).toBe("low");
+  });
+
+  it("keeps every product on a real shelf", () => {
+    const categorySlugs = new Set(
+      catalogModule.catalogCategories.map((category) => category.slug),
+    );
+
+    for (const product of catalogProducts) {
+      expect(categorySlugs.has(product.categorySlug)).toBe(true);
+    }
+  });
+
+  it("resolves the curated best-seller and seasonal lists", () => {
+    const bestSellers = catalogModule.productsBySlugs(
+      catalogModule.bestSellerSlugs,
+    );
+    const seasonal = catalogModule.productsBySlugs(
+      catalogModule.seasonalProductSlugs,
+    );
+
+    expect(bestSellers).toHaveLength(catalogModule.bestSellerSlugs.length);
+    expect(seasonal).toHaveLength(catalogModule.seasonalProductSlugs.length);
+    expect(seasonal.every((product) => product.isSeasonal)).toBe(true);
   });
 });
