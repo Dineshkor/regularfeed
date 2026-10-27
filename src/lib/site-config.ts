@@ -3,6 +3,8 @@ export const siteConfig = {
   restaurantName: "The Click Eatery",
   location: "Shama, Bageshwar, Uttarakhand",
   locationLine: "Shama · Bageshwar · Uttarakhand",
+  addressLine: "Shama Leeti Road, Shama Kapkote",
+  postalCode: "263633",
   description:
     "Hill staples from around Shama, packed with care, and a small eatery where the road slows down.",
   /** Main shop site navigation. The restaurant section has its own header. */

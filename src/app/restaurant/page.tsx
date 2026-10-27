@@ -35,10 +35,10 @@ function RestaurantJsonLd() {
     priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Shama Leeti Road, Shama Kapkote",
+      streetAddress: siteConfig.addressLine,
       addressLocality: "Bageshwar",
       addressRegion: "Uttarakhand",
-      postalCode: "263633",
+      postalCode: siteConfig.postalCode,
       addressCountry: "IN",
     },
     url: `${getSiteUrl()}/restaurant`,

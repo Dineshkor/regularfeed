@@ -22,6 +22,13 @@ export function formatINR(amount: number): string {
 }
 
 /**
+ * Google Maps search fallback for places without a configured map link.
+ */
+export function mapsSearchUrl(query: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+/**
  * Build a wa.me link from an Indian mobile number.
  *
  * Accepts "+91 98765 43210", "9876543210", or "09876543210". Returns null when
