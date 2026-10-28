@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { cn } from "@/lib/utils";
 
 /**
@@ -481,15 +483,54 @@ const artBySlug: Record<string, () => React.JSX.Element> = {
   "herbal-mountain-tea": TeaArt,
 };
 
+export const productImages: Record<string, string> = {
+  "wild-forest-honey": "/products/wild-forest-honey.jpg",
+  "buransh-honey": "/products/buransh-honey.jpg",
+  "himalayan-millet-mix": "/products/himalayan-millet-mix.jpg",
+  "mandua-flour": "/products/mandua-flour.jpg",
+  jhangora: "/products/jhangora.jpg",
+  "pahadi-rajma": "/products/pahadi-rajma.jpg",
+  "gahat-dal": "/products/gahat-dal.jpg",
+  "bhatt-dal": "/products/bhatt-dal.jpg",
+  "pahadi-ghee": "/products/pahadi-ghee.jpg",
+  "galgal-pickle": "/products/galgal-pickle.jpg",
+  "lingdi-pickle": "/products/lingdi-pickle.jpg",
+  "kiwi-pickle": "/products/kiwi-pickle.jpg",
+  "pahadi-mirch-pickle": "/products/pahadi-mirch-pickle.jpg",
+  "bhangjeera-chutney": "/products/bhangjeera-chutney.jpg",
+  "timur-chutney": "/products/timur-chutney-jar.jpg",
+  "timur-pepper": "/products/timur-pepper.jpg",
+  jakhiya: "/products/jakhiya.jpg",
+  "buransh-squash": "/products/buransh-squash.jpg",
+  "herbal-mountain-tea": "/products/herbal-mountain-tea.jpg",
+};
+
 export function ProductArt({
   slug,
   name,
   className,
+  image,
 }: {
   slug: string;
   name: string;
   className?: string;
+  image?: string;
 }) {
+  const imageSrc = image ?? productImages[slug];
+
+  if (imageSrc) {
+    return (
+      <Image
+        src={imageSrc}
+        alt={name}
+        width={400}
+        height={400}
+        sizes="(max-width: 640px) 160px, (max-width: 1024px) 240px, 320px"
+        className={cn("aspect-square rounded-2xl object-cover shadow-sm", className)}
+      />
+    );
+  }
+
   const Art = artBySlug[slug] ?? HoneyArt;
 
   return (

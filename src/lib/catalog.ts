@@ -37,6 +37,7 @@ export type CatalogProduct = {
   origin: string;
   isSeasonal: boolean;
   seasonNote: string | null;
+  image?: string;
   variants: CatalogVariant[];
 };
 
@@ -110,6 +111,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Kumaon, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/gahat-dal.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000015",
@@ -135,6 +137,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Kumaon, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/bhatt-dal.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000017",
@@ -160,6 +163,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Bageshwar, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/pahadi-rajma.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000007",
@@ -185,6 +189,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Kumaon, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/himalayan-millet-mix.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000003",
@@ -210,6 +215,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Kumaon, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/mandua-flour.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000005",
@@ -235,6 +241,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Kumaon, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/jhangora.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000019",
@@ -260,6 +267,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Bageshwar hills, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/pahadi-ghee.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000021",
@@ -285,6 +293,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Kumaon, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/galgal-pickle.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000023",
@@ -310,12 +319,65 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Bageshwar, Uttarakhand",
     isSeasonal: true,
     seasonNote: "Made in the monsoon, while the fern is still curled. Small lots only.",
+    image: "/products/lingdi-pickle.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000025",
         label: "400 g",
         priceInr: 299,
         stockStatus: "low",
+      },
+    ],
+  },
+  {
+    id: "10000000-0000-4000-8000-000000000018",
+    slug: "kiwi-pickle",
+    name: "Kiwi Pickle",
+    nameHi: "कीवी का अचार",
+    tagline: "Tangy Shama kiwis cured in cold-pressed mustard oil and hill spices.",
+    categorySlug: "pickles-preserves",
+    origin: "Shama, Bageshwar, Uttarakhand",
+    isSeasonal: true,
+    seasonNote: "Put up during the late autumn kiwi harvest in Shama orchards.",
+    image: "/products/kiwi-pickle.jpg",
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000032",
+        label: "350 g",
+        priceInr: 269,
+        stockStatus: "in_stock",
+      },
+      {
+        id: "11000000-0000-4000-8000-000000000033",
+        label: "700 g",
+        priceInr: 499,
+        stockStatus: "in_stock",
+      },
+    ],
+  },
+  {
+    id: "10000000-0000-4000-8000-000000000019",
+    slug: "pahadi-mirch-pickle",
+    name: "Pahadi Mirch Pickle",
+    nameHi: "पहाड़ी मिर्च का अचार",
+    tagline: "Whole mountain chillies steeped in mustard oil, roasted seeds, and hill lemon.",
+    categorySlug: "pickles-preserves",
+    origin: "Bageshwar hills, Uttarakhand",
+    isSeasonal: false,
+    seasonNote: null,
+    image: "/products/pahadi-mirch-pickle.jpg",
+    variants: [
+      {
+        id: "11000000-0000-4000-8000-000000000034",
+        label: "300 g",
+        priceInr: 229,
+        stockStatus: "in_stock",
+      },
+      {
+        id: "11000000-0000-4000-8000-000000000035",
+        label: "600 g",
+        priceInr: 419,
+        stockStatus: "in_stock",
       },
     ],
   },
@@ -329,6 +391,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Kumaon, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/bhangjeera-chutney.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000026",
@@ -348,6 +411,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Kumaon, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/timur-chutney-jar.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000027",
@@ -367,6 +431,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Bageshwar hills, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/wild-forest-honey.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000001",
@@ -392,6 +457,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Bageshwar hills, Uttarakhand",
     isSeasonal: true,
     seasonNote: "Bottled after the rhododendron bloom. A small spring batch.",
+    image: "/products/buransh-honey.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000028",
@@ -417,6 +483,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Kumaon, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/timur-pepper.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000009",
@@ -442,6 +509,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Kumaon, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/jakhiya.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000030",
@@ -467,6 +535,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Bageshwar, Uttarakhand",
     isSeasonal: true,
     seasonNote: "Made while the rhododendron season lasts.",
+    image: "/products/buransh-squash.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000011",
@@ -492,6 +561,7 @@ export const catalogProducts: CatalogProduct[] = [
     origin: "Bageshwar, Uttarakhand",
     isSeasonal: false,
     seasonNote: null,
+    image: "/products/herbal-mountain-tea.jpg",
     variants: [
       {
         id: "11000000-0000-4000-8000-000000000013",

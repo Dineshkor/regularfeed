@@ -90,6 +90,7 @@ export function SeasonShelf() {
                       <ProductArt
                         slug={product.slug}
                         name={product.name}
+                        image={product.image}
                         className="h-44 w-auto drop-shadow-[0_24px_20px_rgba(14,29,22,0.18)] transition-transform duration-500 group-hover:-rotate-2 group-hover:scale-[1.03]"
                       />
                     </div>

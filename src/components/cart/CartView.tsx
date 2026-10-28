@@ -117,6 +117,7 @@ export function CartView() {
                 <ProductArt
                   slug={line.product.slug}
                   name={line.product.name}
+                  image={line.product.image}
                   className="h-full w-auto py-3"
                 />
               </div>

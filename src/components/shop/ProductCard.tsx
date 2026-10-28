@@ -53,6 +53,7 @@ export function ProductCard({
           <ProductArt
             slug={product.slug}
             name={product.name}
+            image={product.image}
             className="relative h-[13rem] w-auto max-w-[78%] drop-shadow-[0_24px_20px_rgba(14,29,22,0.18)] transition-transform duration-500 group-hover:-rotate-2 group-hover:scale-[1.04]"
           />
         </div>

@@ -153,7 +153,7 @@ export function ShopHero() {
               >
                 <div className="group relative overflow-hidden rounded-[1.4rem] border border-forest-900/10 bg-ivory-50 p-3.5 text-forest-950 shadow-[0_35px_60px_-28px_rgba(0,0,0,0.58)] transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] sm:p-4">
                   <div className="flex h-28 items-center justify-center rounded-[0.9rem] bg-forest-100/60 sm:h-36">
-                    <ProductArt slug={product.slug} name={product.name} className="h-full w-auto py-2 drop-shadow-[0_16px_15px_rgba(14,29,22,0.18)]" />
+                    <ProductArt slug={product.slug} name={product.name} image={product.image} className="h-full w-auto py-2 drop-shadow-[0_16px_15px_rgba(14,29,22,0.18)]" />
                   </div>
                   <div className="mt-3 flex items-end justify-between gap-3">
                     <div>

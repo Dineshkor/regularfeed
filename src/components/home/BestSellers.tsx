@@ -103,6 +103,7 @@ export function BestSellers() {
                 <ProductArt
                   slug={first.slug}
                   name={first.name}
+                  image={first.image}
                   className="relative h-56 w-auto drop-shadow-[0_28px_24px_rgba(14,29,22,0.22)] transition-transform duration-500 group-hover:-rotate-2 group-hover:scale-[1.03] sm:h-64"
                 />
               </div>
@@ -170,6 +171,7 @@ export function BestSellers() {
                           <ProductArt
                             slug={product.slug}
                             name={product.name}
+                            image={product.image}
                             className="h-11 w-auto sm:h-12"
                           />
                         </span>
