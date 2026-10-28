@@ -32,7 +32,7 @@ describe("catalog", () => {
     const buransh = catalogProducts.find(
       (product) => product.slug === "buransh-squash",
     );
-    expect(buransh && defaultVariant(buransh).stockStatus).toBe("low");
+    expect(buransh && defaultVariant(buransh).stockStatus).toBe("coming_soon");
   });
 
   it("keeps every product on a real shelf", () => {
@@ -45,16 +45,41 @@ describe("catalog", () => {
     }
   });
 
-  it("resolves the curated best-seller and seasonal lists", () => {
-    const bestSellers = catalogModule.productsBySlugs(
-      catalogModule.bestSellerSlugs,
-    );
-    const seasonal = catalogModule.productsBySlugs(
-      catalogModule.seasonalProductSlugs,
-    );
+  it("orders the hot list by the counter's rank", () => {
+    const hot = catalogModule.hotList(catalogProducts);
 
-    expect(bestSellers).toHaveLength(catalogModule.bestSellerSlugs.length);
-    expect(seasonal).toHaveLength(catalogModule.seasonalProductSlugs.length);
+    expect(hot.length).toBeGreaterThan(0);
+    expect(hot.length).toBeLessThanOrEqual(6);
+    expect(hot.every((product) => typeof product.trendingRank === "number")).toBe(
+      true,
+    );
+    expect(hot.map((product) => product.trendingRank)).toEqual(
+      [...hot].map((product) => product.trendingRank).sort((a, b) => a! - b!),
+    );
+    expect(
+      catalogModule
+        .filterCatalog(catalogProducts, "hot")
+        .map((product) => product.slug),
+    ).toEqual(hot.map((product) => product.slug));
+  });
+
+  it("resolves ranked best sellers and the seasonal shelf", () => {
+    const ranked = catalogModule.bestSellers(catalogProducts);
+    const seasonal = catalogModule.seasonalShelf(catalogProducts);
+
+    expect(ranked).toHaveLength(4);
+    expect(
+      ranked.map((product) => product.bestSellerRank),
+    ).toEqual([1, 2, 3, 4]);
+    expect(seasonal.length).toBeGreaterThan(0);
+    expect(seasonal.length).toBeLessThanOrEqual(3);
     expect(seasonal.every((product) => product.isSeasonal)).toBe(true);
+  });
+
+  it("treats sold-out and arriving-soon variants as unpurchasable", () => {
+    expect(catalogModule.isPurchasable("in_stock")).toBe(true);
+    expect(catalogModule.isPurchasable("low")).toBe(true);
+    expect(catalogModule.isPurchasable("out_of_stock")).toBe(false);
+    expect(catalogModule.isPurchasable("coming_soon")).toBe(false);
   });
 });

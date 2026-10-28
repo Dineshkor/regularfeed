@@ -13,6 +13,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { BestSellers } from "@/components/home/BestSellers";
+import { HotShelf } from "@/components/home/HotShelf";
 import { PantryIndex } from "@/components/home/PantryIndex";
 import { Reveal } from "@/components/home/Reveal";
 import { SeasonShelf } from "@/components/home/SeasonShelf";
@@ -20,6 +21,7 @@ import { ShopHero } from "@/components/home/ShopHero";
 import { buttonStyles } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { marqueeWords } from "@/lib/catalog";
+import { getCatalog } from "@/lib/catalog-source";
 import { dayPhotos } from "@/lib/eatery-media";
 
 const steps: { icon: LucideIcon; title: string; description: string }[] = [
@@ -267,14 +269,17 @@ function TrustStrip() {
   );
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const catalog = await getCatalog();
+
   return (
     <>
-      <ShopHero />
+      <ShopHero products={catalog.products} />
       <MarqueeStrip />
-      <PantryIndex />
-      <BestSellers />
-      <SeasonShelf />
+      <HotShelf categories={catalog.categories} products={catalog.products} />
+      <PantryIndex categories={catalog.categories} products={catalog.products} />
+      <BestSellers categories={catalog.categories} products={catalog.products} />
+      <SeasonShelf categories={catalog.categories} products={catalog.products} />
       <EateryInterlude />
       <StorySection />
       <HowOrderingWorks />

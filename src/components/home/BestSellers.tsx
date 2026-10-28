@@ -6,27 +6,34 @@ import { Reveal } from "@/components/home/Reveal";
 import { QuickAddButton } from "@/components/shop/QuickAddButton";
 import { Container } from "@/components/ui/Container";
 import {
-  bestSellerSlugs,
-  catalogCategories,
+  bestSellers,
   defaultVariant,
   formatInr,
-  productsBySlugs,
   stockLabel,
+  type CatalogCategory,
+  type CatalogProduct,
 } from "@/lib/catalog";
 import { categoryTint } from "@/lib/category-tints";
 import { cn } from "@/lib/utils";
-
-const categoryNameBySlug = new Map(
-  catalogCategories.map((category) => [category.slug, category.name]),
-);
 
 /**
  * Ranked best-seller board. The first product gets a full feature card; the
  * rest read like a counter ledger on the dark section.
  */
-export function BestSellers() {
-  const [first, ...rest] = productsBySlugs(bestSellerSlugs);
+export function BestSellers({
+  products,
+  categories,
+}: {
+  products: CatalogProduct[];
+  categories: CatalogCategory[];
+}) {
+  const ranked = bestSellers(products);
+  const [first, ...rest] = ranked;
   if (!first) return null;
+
+  const categoryNameBySlug = new Map(
+    categories.map((category) => [category.slug, category.name]),
+  );
 
   const firstVariant = defaultVariant(first);
 
@@ -66,11 +73,13 @@ export function BestSellers() {
             </div>
             <div className="max-w-xs">
               <p className="text-[0.82rem] leading-6 text-ivory-100/55">
-                Four provisions that keep going back to the packing table.
-                Chosen by the counter, not an algorithm.
+                {ranked.length}{" "}
+                {ranked.length === 1 ? "provision" : "provisions"} that keep
+                going back to the packing table. Chosen by the counter, not an
+                algorithm.
               </p>
               <p className="mt-4 text-[0.58rem] font-bold uppercase tracking-[0.2em] text-saffron-300">
-                Ranked 01 — 0{rest.length + 1}
+                Ranked 01 — {String(ranked.length).padStart(2, "0")}
               </p>
             </div>
           </div>
@@ -114,7 +123,8 @@ export function BestSellers() {
                     {first.nameHi}
                   </p>
                   <span className="shrink-0 rounded-full border border-forest-900/15 px-3 py-1 text-[0.55rem] font-bold uppercase tracking-[0.16em] text-stone-500">
-                    {categoryNameBySlug.get(first.categorySlug)}
+                    {categoryNameBySlug.get(first.categorySlug) ??
+                      first.categorySlug}
                   </span>
                 </div>
                 <h3 className="mt-3 font-serif text-[2.3rem] leading-[0.95] tracking-[-0.045em]">
@@ -180,8 +190,9 @@ export function BestSellers() {
                             {product.name}
                           </span>
                           <span className="mt-1 block truncate text-[0.55rem] font-bold uppercase tracking-[0.16em] text-ivory-100/40">
-                            {categoryNameBySlug.get(product.categorySlug)} ·{" "}
-                            {variant.label}
+                            {categoryNameBySlug.get(product.categorySlug) ??
+                              product.categorySlug}{" "}
+                            · {variant.label}
                           </span>
                         </span>
                       </Link>

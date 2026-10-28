@@ -10,7 +10,10 @@
  * the shape the queries must return.
  */
 
-export type StockStatus = "in_stock" | "low" | "out_of_stock";
+import { isPurchasable, type StockStatus } from "./stock";
+
+export { isPurchasable, stockLabel } from "./stock";
+export type { StockStatus } from "./stock";
 
 export type CatalogVariant = {
   id: string;
@@ -38,7 +41,15 @@ export type CatalogProduct = {
   isSeasonal: boolean;
   seasonNote: string | null;
   image?: string;
+  bestSellerRank?: number | null;
+  trendingRank?: number | null;
+  sortOrder?: number;
   variants: CatalogVariant[];
+};
+
+export type Catalog = {
+  categories: CatalogCategory[];
+  products: CatalogProduct[];
 };
 
 export const catalogCategories: CatalogCategory[] = [
@@ -100,7 +111,7 @@ export const catalogCategories: CatalogCategory[] = [
   },
 ];
 
-export const catalogProducts: CatalogProduct[] = [
+const catalogProductsSeed: CatalogProduct[] = [
   {
     id: "10000000-0000-4000-8000-000000000008",
     slug: "gahat-dal",
@@ -541,13 +552,13 @@ export const catalogProducts: CatalogProduct[] = [
         id: "11000000-0000-4000-8000-000000000011",
         label: "500 ml",
         priceInr: 249,
-        stockStatus: "low",
+        stockStatus: "coming_soon",
       },
       {
         id: "11000000-0000-4000-8000-000000000012",
         label: "750 ml",
         priceInr: 349,
-        stockStatus: "out_of_stock",
+        stockStatus: "coming_soon",
       },
     ],
   },
@@ -579,20 +590,36 @@ export const catalogProducts: CatalogProduct[] = [
   },
 ];
 
-/** Slugs ranked on the home page's best-seller board, in display order. */
-export const bestSellerSlugs = [
-  "wild-forest-honey",
-  "pahadi-ghee",
-  "galgal-pickle",
-  "gahat-dal",
-] as const;
+const bestSellerRanks: Record<string, number> = {
+  "wild-forest-honey": 1,
+  "pahadi-ghee": 2,
+  "galgal-pickle": 3,
+  "gahat-dal": 4,
+};
 
-/** Seasonal products shown on the home page's short shelf, in display order. */
-export const seasonalProductSlugs = [
-  "buransh-squash",
-  "lingdi-pickle",
-  "buransh-honey",
-] as const;
+const trendingRanks: Record<string, number> = {
+  "gahat-dal": 1,
+  "pahadi-ghee": 2,
+  "buransh-honey": 3,
+  "galgal-pickle": 4,
+  "timur-chutney": 5,
+  "buransh-squash": 6,
+};
+
+/**
+ * Local stand-in catalog. The admin writes to Supabase; these products keep
+ * the storefront renderable before the database is connected.
+ */
+export const catalogProducts: CatalogProduct[] = catalogProductsSeed.map(
+  (product) => ({
+    ...product,
+    bestSellerRank: bestSellerRanks[product.slug] ?? null,
+    trendingRank: trendingRanks[product.slug] ?? null,
+    sortOrder: bestSellerRanks[product.slug]
+      ? bestSellerRanks[product.slug] * 10
+      : 0,
+  }),
+);
 
 /** Restaurant menu highlights shown in the home page teaser. Mirrors seed.sql. */
 export const menuHighlights = [
@@ -626,8 +653,8 @@ export function formatInr(amountInr: number): string {
 
 /** The first purchasable variant, for quick-add surfaces. */
 export function defaultVariant(product: CatalogProduct): CatalogVariant {
-  const inStock = product.variants.find(
-    (variant) => variant.stockStatus !== "out_of_stock",
+  const inStock = product.variants.find((variant) =>
+    isPurchasable(variant.stockStatus),
   );
   return inStock ?? product.variants[0];
 }
@@ -636,25 +663,50 @@ export function filterCatalog(
   products: CatalogProduct[],
   categorySlug: string,
 ): CatalogProduct[] {
-  return categorySlug === "all"
-    ? products
-    : products.filter((product) => product.categorySlug === categorySlug);
+  if (categorySlug === "all") return products;
+  if (categorySlug === "hot") return hotList(products, products.length);
+  return products.filter((product) => product.categorySlug === categorySlug);
 }
 
-/** Resolve a curated slug list to products, skipping any that no longer exist. */
-export function productsBySlugs(slugs: readonly string[]): CatalogProduct[] {
-  return slugs
-    .map((slug) => catalogProducts.find((product) => product.slug === slug))
-    .filter((product): product is CatalogProduct => Boolean(product));
+/** Home page hot list, ordered by the rank the counter sets in the admin. */
+export function hotList(
+  products: CatalogProduct[],
+  limit = 6,
+): CatalogProduct[] {
+  return products
+    .filter(
+      (product): product is CatalogProduct & { trendingRank: number } =>
+        typeof product.trendingRank === "number",
+    )
+    .sort((left, right) => left.trendingRank - right.trendingRank)
+    .slice(0, limit);
 }
 
-export function stockLabel(status: StockStatus): string {
-  switch (status) {
-    case "in_stock":
-      return "In stock";
-    case "low":
-      return "Low stock";
-    case "out_of_stock":
-      return "Sold out";
-  }
+/** Home page board, ordered by the rank set in the admin. */
+export function bestSellers(
+  products: CatalogProduct[],
+  limit = 4,
+): CatalogProduct[] {
+  return products
+    .filter(
+      (product): product is CatalogProduct & { bestSellerRank: number } =>
+        typeof product.bestSellerRank === "number",
+    )
+    .sort((left, right) => left.bestSellerRank - right.bestSellerRank)
+    .slice(0, limit);
+}
+
+/** Seasonal shelf, ordered by the counter's sort order. */
+export function seasonalShelf(
+  products: CatalogProduct[],
+  limit = 3,
+): CatalogProduct[] {
+  return products
+    .filter((product) => product.isSeasonal)
+    .sort(
+      (left, right) =>
+        (left.sortOrder ?? 0) - (right.sortOrder ?? 0) ||
+        left.name.localeCompare(right.name),
+    )
+    .slice(0, limit);
 }

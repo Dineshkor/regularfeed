@@ -26,6 +26,7 @@ export type Database = {
       };
       categories: {
         Row: {
+          blurb: string;
           id: string;
           name: string;
           name_hi: string | null;
@@ -33,6 +34,7 @@ export type Database = {
           sort_order: number;
         };
         Insert: {
+          blurb?: string;
           id?: string;
           name: string;
           name_hi?: string | null;
@@ -40,6 +42,7 @@ export type Database = {
           sort_order?: number;
         };
         Update: {
+          blurb?: string;
           id?: string;
           name?: string;
           name_hi?: string | null;
@@ -225,6 +228,7 @@ export type Database = {
       };
       products: {
         Row: {
+          best_seller_rank: number | null;
           category_id: string;
           created_at: string;
           description: string;
@@ -238,10 +242,13 @@ export type Database = {
           season_note: string | null;
           shelf_life: string | null;
           slug: string;
+          sort_order: number;
           storage_tips: string | null;
+          trending_rank: number | null;
           updated_at: string;
         };
         Insert: {
+          best_seller_rank?: number | null;
           category_id: string;
           created_at?: string;
           description?: string;
@@ -255,10 +262,13 @@ export type Database = {
           season_note?: string | null;
           shelf_life?: string | null;
           slug: string;
+          sort_order?: number;
           storage_tips?: string | null;
+          trending_rank?: number | null;
           updated_at?: string;
         };
         Update: {
+          best_seller_rank?: number | null;
           category_id?: string;
           created_at?: string;
           description?: string;
@@ -272,7 +282,9 @@ export type Database = {
           season_note?: string | null;
           shelf_life?: string | null;
           slug?: string;
+          sort_order?: number;
           storage_tips?: string | null;
+          trending_rank?: number | null;
           updated_at?: string;
         };
         Relationships: [
@@ -325,7 +337,7 @@ export type Database = {
         | "shipped"
         | "delivered"
         | "cancelled";
-      stock_status: "in_stock" | "low" | "out_of_stock";
+      stock_status: "in_stock" | "low" | "out_of_stock" | "coming_soon";
     };
     CompositeTypes: {
       [_ in never]: never;

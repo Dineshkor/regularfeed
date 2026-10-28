@@ -15,6 +15,14 @@ function describeIssues(error: ZodError): string {
     .join("; ");
 }
 
+/** True when the storefront can reach a Supabase project. */
+export function isSupabaseConfigured(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim(),
+  );
+}
+
 /**
  * Public Supabase configuration. Safe to use in server components.
  * Never include the service role key here.

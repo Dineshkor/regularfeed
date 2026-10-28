@@ -13,6 +13,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { buttonStyles } from "@/components/ui/Button";
+import { HeroDateline } from "@/components/ui/HeroDateline";
 import { heroPhoto, wideClip } from "@/lib/eatery-media";
 import { siteConfig } from "@/lib/site-config";
 import { useCapability } from "@/lib/use-capability";
@@ -127,12 +128,11 @@ export function EateryIntro() {
       <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:pb-20 lg:pt-28">
         <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.82fr]">
           <motion.div variants={reveal} initial={noMotion ? false : "hidden"} animate="show">
-            <motion.p variants={revealLine} className="flex items-center gap-3 text-[0.62rem] font-bold uppercase tracking-[0.26em] text-saffron-300">
-              <span className="h-px w-10 bg-saffron-400/70" />
-              A table with a view · {siteConfig.locationLine}
+            <motion.p variants={revealLine}>
+              <HeroDateline>A table with a view · {siteConfig.locationLine}</HeroDateline>
             </motion.p>
 
-            <motion.h1 variants={revealLine} className="mt-7 font-serif text-[clamp(4.2rem,11vw,7.5rem)] leading-[0.72] tracking-[-0.075em]">
+            <motion.h1 variants={revealLine} className="hero-display mt-7 font-serif text-[clamp(4.2rem,11vw,7.5rem)] leading-[0.8] tracking-[-0.045em]">
               The Click{" "}
               <span className="mt-3 block pl-[0.42em] italic text-saffron-300">Eatery.</span>
             </motion.h1>

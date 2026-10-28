@@ -8,12 +8,13 @@ import { ShopExplorer } from "@/components/shop/ShopExplorer";
 import { buttonStyles } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import {
-  bestSellerSlugs,
-  catalogCategories,
+  bestSellers,
   defaultVariant,
   formatInr,
-  productsBySlugs,
+  type Catalog,
+  type CatalogProduct,
 } from "@/lib/catalog";
+import { getCatalog } from "@/lib/catalog-source";
 import { categoryTint } from "@/lib/category-tints";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -32,23 +33,42 @@ export const metadata: Metadata = {
   },
 };
 
-const featured = productsBySlugs(bestSellerSlugs.slice(0, 3));
+function featuredProducts(catalog: Catalog): CatalogProduct[] {
+  const ranked = bestSellers(catalog.products, 3);
+  if (ranked.length >= 3) return ranked;
+
+  const picks = [...ranked];
+  for (const product of catalog.products) {
+    if (picks.length >= 3) break;
+    if (!picks.some((pick) => pick.id === product.id)) picks.push(product);
+  }
+  return picks;
+}
 
 async function ShopFromSearch({
   searchParams,
+  catalog,
 }: {
   searchParams: Promise<{ category?: string | string[] }>;
+  catalog: Catalog;
 }) {
   const params = await searchParams;
   const requested = Array.isArray(params.category)
     ? params.category[0]
     : params.category;
   const initialCategory =
-    catalogCategories.find((category) => category.slug === requested)?.slug ??
-    "all";
+    requested === "hot"
+      ? "hot"
+      : (catalog.categories.find((category) => category.slug === requested)
+          ?.slug ?? "all");
 
   return (
-    <ShopExplorer key={initialCategory} initialCategory={initialCategory} />
+    <ShopExplorer
+      key={initialCategory}
+      initialCategory={initialCategory}
+      products={catalog.products}
+      categories={catalog.categories}
+    />
   );
 }
 
@@ -57,6 +77,9 @@ export default async function ShopPage({
 }: {
   searchParams: Promise<{ category?: string | string[] }>;
 }) {
+  const catalog = await getCatalog();
+  const featured = featuredProducts(catalog);
+
   return (
     <div className="bg-ivory-100 text-forest-950">
       <header className="relative isolate overflow-hidden bg-forest-950 pb-16 pt-32 text-ivory-50 sm:pb-20 sm:pt-40">
@@ -130,8 +153,15 @@ export default async function ShopPage({
       </header>
 
       <div id="collection" className="scroll-mt-20 pt-8">
-        <Suspense fallback={<ShopExplorer />}>
-          <ShopFromSearch searchParams={searchParams} />
+        <Suspense
+          fallback={
+            <ShopExplorer
+              products={catalog.products}
+              categories={catalog.categories}
+            />
+          }
+        >
+          <ShopFromSearch searchParams={searchParams} catalog={catalog} />
         </Suspense>
       </div>
 

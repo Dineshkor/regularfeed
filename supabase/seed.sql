@@ -11,17 +11,33 @@ begin;
 -- Shop categories
 -- ---------------------------------------------------------------------------
 
-insert into public.categories (id, slug, name, name_hi, sort_order)
+insert into public.categories (id, slug, name, name_hi, blurb, sort_order)
 values
-  ('66666666-6666-4666-8666-666666666661', 'dals-pulses', 'Dals & Pulses', 'दालें', 10),
-  ('22222222-2222-4222-8222-222222222222', 'millets-grains', 'Millets & Grains', 'मिलेट्स और अनाज', 20),
-  ('66666666-6666-4666-8666-666666666662', 'ghee-dairy', 'Ghee', 'घी', 30),
-  ('66666666-6666-4666-8666-666666666663', 'pickles-preserves', 'Pickles', 'अचार', 40),
-  ('66666666-6666-4666-8666-666666666664', 'chutneys-condiments', 'Chutneys', 'चटनी', 50),
-  ('11111111-1111-4111-8111-111111111111', 'hill-honey', 'Hill Honey', 'पहाड़ी शहद', 60),
-  ('33333333-3333-4333-8333-333333333333', 'spices-masalas', 'Spices & Masalas', 'मसाले', 70),
-  ('44444444-4444-4444-8444-444444444444', 'teas-beverages', 'Teas & Beverages', 'चाय और पेय', 80)
+  ('66666666-6666-4666-8666-666666666661', 'dals-pulses', 'Dals & Pulses', 'दालें', 'Gahat, bhatt, and rajma from hill field rows.', 10),
+  ('22222222-2222-4222-8222-222222222222', 'millets-grains', 'Millets & Grains', 'मिलेट्स और अनाज', 'Mandua, jhangora, and grains ground close to home.', 20),
+  ('66666666-6666-4666-8666-666666666662', 'ghee-dairy', 'Ghee', 'घी', 'Slow-simmered hill ghee, poured warm into glass jars.', 30),
+  ('66666666-6666-4666-8666-666666666663', 'pickles-preserves', 'Pickles', 'अचार', 'Galgal, lingdi, and jars cured in hill sun and mustard oil.', 40),
+  ('66666666-6666-4666-8666-666666666664', 'chutneys-condiments', 'Chutneys', 'चटनी', 'Bhangjeera, timur, and small-batch condiments for the plate.', 50),
+  ('11111111-1111-4111-8111-111111111111', 'hill-honey', 'Hill Honey', 'पहाड़ी शहद', 'Forest and rhododendron honey, bottled raw.', 60),
+  ('33333333-3333-4333-8333-333333333333', 'spices-masalas', 'Spices & Masalas', 'मसाले', 'Timur and jakhiya, dried and stored in small lots.', 70),
+  ('44444444-4444-4444-8444-444444444444', 'teas-beverages', 'Teas & Beverages', 'चाय और पेय', 'Mountain tea and buransh squash, made in season.', 80)
 on conflict (id) do nothing;
+
+-- Fill shelf blurbs on projects that seeded before migration 0004.
+update public.categories c
+set blurb = v.blurb
+from (
+  values
+    ('dals-pulses', 'Gahat, bhatt, and rajma from hill field rows.'),
+    ('millets-grains', 'Mandua, jhangora, and grains ground close to home.'),
+    ('ghee-dairy', 'Slow-simmered hill ghee, poured warm into glass jars.'),
+    ('pickles-preserves', 'Galgal, lingdi, and jars cured in hill sun and mustard oil.'),
+    ('chutneys-condiments', 'Bhangjeera, timur, and small-batch condiments for the plate.'),
+    ('hill-honey', 'Forest and rhododendron honey, bottled raw.'),
+    ('spices-masalas', 'Timur and jakhiya, dried and stored in small lots.'),
+    ('teas-beverages', 'Mountain tea and buransh squash, made in season.')
+) as v(slug, blurb)
+where c.slug = v.slug and c.blurb = '';
 
 -- ---------------------------------------------------------------------------
 -- Products
@@ -319,6 +335,35 @@ values
   )
 on conflict (id) do nothing;
 
+-- Home page best-seller board. Only fills empty ranks, so edits made in the
+-- admin survive a re-run.
+update public.products p
+set best_seller_rank = v.rank
+from (
+  values
+    ('wild-forest-honey', 1),
+    ('pahadi-ghee', 2),
+    ('galgal-pickle', 3),
+    ('gahat-dal', 4)
+) as v(slug, rank)
+where p.slug = v.slug and p.best_seller_rank is null;
+
+-- Home page hot list. Only fills empty ranks, so the counter's edits survive a
+-- re-run. Spans six shelves so the hot-list filter has something to show, and
+-- leads with in-stock picks so nothing "arriving soon" sits at the top.
+update public.products p
+set trending_rank = v.rank
+from (
+  values
+    ('gahat-dal', 1),
+    ('pahadi-ghee', 2),
+    ('buransh-honey', 3),
+    ('galgal-pickle', 4),
+    ('timur-chutney', 5),
+    ('buransh-squash', 6)
+) as v(slug, rank)
+where p.slug = v.slug and p.trending_rank is null;
+
 -- ---------------------------------------------------------------------------
 -- Variants
 -- ---------------------------------------------------------------------------
@@ -335,8 +380,8 @@ values
   ('11000000-0000-4000-8000-000000000008', '10000000-0000-4000-8000-000000000004', '1 kg', 349, 'in_stock', 20),
   ('11000000-0000-4000-8000-000000000009', '10000000-0000-4000-8000-000000000005', '50 g', 149, 'in_stock', 10),
   ('11000000-0000-4000-8000-000000000010', '10000000-0000-4000-8000-000000000005', '100 g', 249, 'low', 20),
-  ('11000000-0000-4000-8000-000000000011', '10000000-0000-4000-8000-000000000006', '500 ml', 249, 'low', 10),
-  ('11000000-0000-4000-8000-000000000012', '10000000-0000-4000-8000-000000000006', '750 ml', 349, 'out_of_stock', 20),
+  ('11000000-0000-4000-8000-000000000011', '10000000-0000-4000-8000-000000000006', '500 ml', 249, 'coming_soon', 10),
+  ('11000000-0000-4000-8000-000000000012', '10000000-0000-4000-8000-000000000006', '750 ml', 349, 'coming_soon', 20),
   ('11000000-0000-4000-8000-000000000013', '10000000-0000-4000-8000-000000000007', '100 g', 199, 'in_stock', 10),
   ('11000000-0000-4000-8000-000000000014', '10000000-0000-4000-8000-000000000007', '250 g', 399, 'in_stock', 20),
   ('11000000-0000-4000-8000-000000000015', '10000000-0000-4000-8000-000000000008', '500 g', 189, 'in_stock', 10),

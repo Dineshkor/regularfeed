@@ -6,27 +6,33 @@ import { Reveal } from "@/components/home/Reveal";
 import { QuickAddButton } from "@/components/shop/QuickAddButton";
 import { Container } from "@/components/ui/Container";
 import {
-  catalogCategories,
   defaultVariant,
   formatInr,
-  productsBySlugs,
-  seasonalProductSlugs,
+  seasonalShelf,
   stockLabel,
+  type CatalogCategory,
+  type CatalogProduct,
 } from "@/lib/catalog";
 import { categoryTint } from "@/lib/category-tints";
 import { cn } from "@/lib/utils";
-
-const categoryNameBySlug = new Map(
-  catalogCategories.map((category) => [category.slug, category.name]),
-);
 
 /**
  * Short seasonal shelf. Arched preserve-jar panels keep it visually distinct
  * from the product grid; only products flagged seasonal are curated in.
  */
-export function SeasonShelf() {
-  const products = productsBySlugs(seasonalProductSlugs);
-  if (products.length === 0) return null;
+export function SeasonShelf({
+  products,
+  categories,
+}: {
+  products: CatalogProduct[];
+  categories: CatalogCategory[];
+}) {
+  const shelf = seasonalShelf(products);
+  if (shelf.length === 0) return null;
+
+  const categoryNameBySlug = new Map(
+    categories.map((category) => [category.slug, category.name]),
+  );
 
   return (
     <section
@@ -53,19 +59,18 @@ export function SeasonShelf() {
             </div>
             <div className="max-w-xs">
               <p className="text-[0.82rem] leading-6 text-stone-500">
-                Buransh, fiddlehead fern, and spring honey arrive on the hills&apos;
-                clock. We bottle them in small lots and list them until the
-                jars run out.
+                The hills keep their own calendar. Whatever is ready is put up in
+                small lots and listed here until the jars run out.
               </p>
               <p className="mt-4 text-[0.58rem] font-bold uppercase tracking-[0.2em] text-forest-800">
-                {products.length} in season now
+                {shelf.length} in season now
               </p>
             </div>
           </div>
         </Reveal>
 
         <div className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-5">
-          {products.map((product, index) => {
+          {shelf.map((product, index) => {
             const variant = defaultVariant(product);
 
             return (
@@ -95,7 +100,10 @@ export function SeasonShelf() {
                       />
                     </div>
                     <div className="mt-4 flex items-center justify-between gap-3 border-t border-forest-900/12 pt-3 text-[0.52rem] font-bold uppercase tracking-[0.16em] text-forest-900/55">
-                      <span>{categoryNameBySlug.get(product.categorySlug)}</span>
+                      <span>
+                        {categoryNameBySlug.get(product.categorySlug) ??
+                          product.categorySlug}
+                      </span>
                       <span>{variant.label}</span>
                     </div>
                   </div>

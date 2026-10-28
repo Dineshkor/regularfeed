@@ -6,7 +6,6 @@ import {
   Noto_Sans_Devanagari,
 } from "next/font/google";
 
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { getSiteUrl } from "@/lib/env";
 import { siteConfig } from "@/lib/site-config";
@@ -99,7 +98,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="flex min-h-dvh flex-col bg-ivory-100">
         <SkipLink />
         {children}
-        <WhatsAppButton />
       </body>
     </html>
   );

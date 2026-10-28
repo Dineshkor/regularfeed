@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 
 import { getSupabasePublicEnv } from "@/lib/env";
 
+import { authCookieOptions } from "./cookie-options";
 import type { Database } from "./database.types";
 
 /**
@@ -20,6 +21,7 @@ export async function createServerSupabaseClient() {
     NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY,
     {
+      cookieOptions: authCookieOptions(),
       cookies: {
         getAll() {
           return cookieStore.getAll();

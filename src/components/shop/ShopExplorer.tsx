@@ -5,20 +5,27 @@ import { useEffect, useRef, useState } from "react";
 
 import { ProductCard } from "@/components/shop/ProductCard";
 import {
-  catalogCategories,
-  catalogProducts,
   filterCatalog,
+  type CatalogCategory,
   type CatalogProduct,
 } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
 export function ShopExplorer({
-  products = catalogProducts,
+  products,
+  categories,
   initialCategory = "all",
 }: {
-  products?: CatalogProduct[];
+  products: CatalogProduct[];
+  categories: CatalogCategory[];
   initialCategory?: string;
 }) {
+  const shelves = categories.filter((category) =>
+    products.some((product) => product.categorySlug === category.slug),
+  );
+  const hotCount = products.filter(
+    (product) => typeof product.trendingRank === "number",
+  ).length;
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const chipStripRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -66,7 +73,11 @@ export function ShopExplorer({
             </h2>
           </div>
           <div ref={chipStripRef} className="flex max-w-full gap-2 overflow-x-auto pb-2 lg:max-w-[62%] lg:flex-wrap lg:justify-end lg:overflow-visible lg:pb-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter products by category">
-            {[{ slug: "all", name: "All provisions" }, ...catalogCategories].map((category) => {
+            {[
+              { slug: "all", name: "All provisions" },
+              ...(hotCount > 0 ? [{ slug: "hot", name: "Hot right now" }] : []),
+              ...shelves,
+            ].map((category) => {
               const active = activeCategory === category.slug;
               return (
                 <button

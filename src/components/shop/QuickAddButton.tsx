@@ -5,11 +5,16 @@ import { useEffect, useRef, useState } from "react";
 
 import { useCart } from "@/lib/store/cart";
 import { cn } from "@/lib/utils";
-import { stockLabel, type StockStatus } from "@/lib/catalog";
+import {
+  isPurchasable,
+  stockLabel,
+  type StockStatus,
+} from "@/lib/catalog";
 
 /**
  * Quick add-to-cart used on cards. Adds one unit of the given variant and
- * flashes a short confirmation. Out-of-stock variants are disabled.
+ * flashes a short confirmation. Sold-out and arriving-soon variants are
+ * disabled.
  */
 export function QuickAddButton({
   variantId,
@@ -32,7 +37,7 @@ export function QuickAddButton({
     };
   }, []);
 
-  const soldOut = stockStatus === "out_of_stock";
+  const unavailable = !isPurchasable(stockStatus);
 
   function handleAdd() {
     addItem(variantId, 1);
@@ -45,15 +50,17 @@ export function QuickAddButton({
     <button
       type="button"
       onClick={handleAdd}
-      disabled={soldOut}
+      disabled={unavailable}
       aria-label={
-        soldOut
-          ? `${productName} is sold out`
-          : `Add ${productName} to basket`
+        stockStatus === "coming_soon"
+          ? `${productName} is arriving soon`
+          : stockStatus === "out_of_stock"
+            ? `${productName} is sold out`
+            : `Add ${productName} to basket`
       }
       className={cn(
         "inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-4 text-[0.8rem] font-semibold tracking-[-0.01em] transition-[background-color,color,box-shadow,transform] duration-200 active:translate-y-px",
-        soldOut
+        unavailable
           ? "cursor-not-allowed bg-forest-900/8 text-stone-500"
           : added
             ? "bg-forest-700 text-ivory-50"
@@ -66,7 +73,7 @@ export function QuickAddButton({
           <Check className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
           Added
         </>
-      ) : soldOut ? (
+      ) : unavailable ? (
         stockLabel(stockStatus)
       ) : (
         <>

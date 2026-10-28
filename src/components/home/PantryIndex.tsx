@@ -1,24 +1,34 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Flame } from "lucide-react";
 import Link from "next/link";
 
+import { ProductArt } from "@/components/home/ProductArt";
 import { Reveal } from "@/components/home/Reveal";
 import { CategoryMotif } from "@/components/home/CategoryMotif";
 import { Container } from "@/components/ui/Container";
-import {
-  catalogCategories,
-  catalogProducts,
-  type CatalogCategory,
-} from "@/lib/catalog";
+import type { CatalogCategory, CatalogProduct } from "@/lib/catalog";
 import { categoryTint } from "@/lib/category-tints";
 import { cn } from "@/lib/utils";
 
-function productsOnShelf(category: CatalogCategory) {
-  return catalogProducts.filter(
-    (product) => product.categorySlug === category.slug,
-  );
+function productsOnShelf(
+  category: CatalogCategory,
+  products: CatalogProduct[],
+) {
+  return products.filter((product) => product.categorySlug === category.slug);
 }
 
-export function PantryIndex() {
+export function PantryIndex({
+  categories,
+  products,
+}: {
+  categories: CatalogCategory[];
+  products: CatalogProduct[];
+}) {
+  const shelves = categories.filter((category) =>
+    products.some((product) => product.categorySlug === category.slug),
+  );
+
+  if (shelves.length === 0) return null;
+
   return (
     <section
       id="pantry"
@@ -37,7 +47,7 @@ export function PantryIndex() {
                 id="pantry-heading"
                 className="mt-4 font-serif text-4xl leading-[1.02] tracking-[-0.04em] text-forest-950 sm:text-5xl"
               >
-                Eight shelves,{" "}
+                Every shelf,{" "}
                 <span className="italic text-terracotta-600">one hillside.</span>
               </h2>
             </div>
@@ -47,17 +57,19 @@ export function PantryIndex() {
                 plate. Every shelf opens the pantry already sorted.
               </p>
               <p className="mt-4 text-[0.58rem] font-bold uppercase tracking-[0.2em] text-forest-800">
-                {catalogProducts.length} provisions ·{" "}
-                {catalogCategories.length} shelves
+                {products.length} provisions · {shelves.length} shelves
               </p>
             </div>
           </div>
         </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-x-14 border-b border-forest-900/12 lg:grid-cols-2">
-          {catalogCategories.map((category, index) => {
-            const products = productsOnShelf(category);
-            const count = products.length;
+          {shelves.map((category, index) => {
+            const shelfProducts = productsOnShelf(category, products);
+            const count = shelfProducts.length;
+            const hotCount = shelfProducts.filter(
+              (product) => typeof product.trendingRank === "number",
+            ).length;
 
             return (
               <Reveal key={category.slug} delay={(index % 4) * 0.05}>
@@ -83,6 +95,16 @@ export function PantryIndex() {
                       <span className="text-[0.52rem] font-bold uppercase tracking-[0.22em] text-stone-500">
                         Shelf 0{index + 1}
                       </span>
+                      {hotCount > 0 ? (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-terracotta-600/10 px-2 py-0.5 text-[0.5rem] font-bold uppercase tracking-[0.14em] text-terracotta-700">
+                          <Flame
+                            className="h-2.5 w-2.5"
+                            strokeWidth={2}
+                            aria-hidden="true"
+                          />
+                          Hot
+                        </span>
+                      ) : null}
                       <span
                         className="h-px flex-1 border-t border-dotted border-forest-900/25"
                         aria-hidden="true"
@@ -98,8 +120,30 @@ export function PantryIndex() {
                       </span>
                     </span>
                     <span className="mt-2 block truncate text-[0.76rem] leading-5 text-stone-500">
-                      {products.map((product) => product.name).join(" · ")}
+                      {shelfProducts.map((product) => product.name).join(" · ")}
                     </span>
+                  </span>
+
+                  <span
+                    className="hidden -space-x-2.5 md:flex"
+                    aria-hidden="true"
+                  >
+                    {shelfProducts
+                      .filter((product) => product.image)
+                      .slice(0, 3)
+                      .map((product) => (
+                        <span
+                          key={product.slug}
+                          className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-ivory-100 bg-ivory-50 shadow-sm"
+                        >
+                          <ProductArt
+                            slug={product.slug}
+                            name={product.name}
+                            image={product.image}
+                            className="h-full w-full"
+                          />
+                        </span>
+                      ))}
                   </span>
 
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-forest-900/15 text-forest-800 transition-colors duration-300 group-hover:border-forest-900 group-hover:bg-forest-900 group-hover:text-ivory-50">

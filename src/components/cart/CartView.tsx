@@ -5,7 +5,7 @@ import Link from "next/link";
 
 import { ProductArt } from "@/components/home/ProductArt";
 import { buttonStyles } from "@/components/ui/Button";
-import { catalogProducts, formatInr } from "@/lib/catalog";
+import { formatInr, type CatalogProduct } from "@/lib/catalog";
 import { cartSubtotal, resolveCartLines } from "@/lib/cart-lines";
 import { useCart } from "@/lib/store/cart";
 import { useHydrated } from "@/lib/use-hydrated";
@@ -57,12 +57,12 @@ function EmptyBasket() {
   );
 }
 
-export function CartView() {
+export function CartView({ products }: { products: CatalogProduct[] }) {
   const hydrated = useHydrated();
   const items = useCart((state) => state.items);
   const setQty = useCart((state) => state.setQty);
   const removeItem = useCart((state) => state.removeItem);
-  const lines = resolveCartLines(items, catalogProducts);
+  const lines = resolveCartLines(items, products);
   const subtotal = cartSubtotal(lines);
 
   if (!hydrated) {

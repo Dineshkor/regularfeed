@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Flame } from "lucide-react";
 import Link from "next/link";
 
 import { ProductArt } from "@/components/home/ProductArt";
@@ -22,7 +22,9 @@ export function ProductCard({
   className?: string;
 }) {
   const variant = defaultVariant(product);
-  const soldOut = variant.stockStatus === "out_of_stock";
+  const unavailable =
+    variant.stockStatus === "out_of_stock" ||
+    variant.stockStatus === "coming_soon";
 
   return (
     <article
@@ -36,6 +38,12 @@ export function ProductCard({
           <div className="flex flex-wrap gap-2">
             {product.isSeasonal ? (
               <span className="rounded-full bg-saffron-400 px-3 py-1 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-forest-950">Seasonal</span>
+            ) : null}
+            {typeof product.trendingRank === "number" ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-terracotta-600 px-3 py-1 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-ivory-50">
+                <Flame className="h-3 w-3" strokeWidth={1.9} aria-hidden="true" />
+                Hot
+              </span>
             ) : null}
             {variant.stockStatus !== "in_stock" ? (
               <span className="rounded-full border border-forest-900/15 bg-ivory-50/85 px-3 py-1 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-stone-600 backdrop-blur-sm">
@@ -78,7 +86,7 @@ export function ProductCard({
         <div className="mt-auto flex items-end justify-between gap-4 pt-6">
           <div>
             <p className="font-serif text-2xl tracking-[-0.03em] text-forest-950">{formatInr(variant.priceInr)}</p>
-            <p className="mt-0.5 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-stone-500">{soldOut ? "Unavailable" : `From ${variant.label}`}</p>
+            <p className="mt-0.5 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-stone-500">{unavailable ? stockLabel(variant.stockStatus) : `From ${variant.label}`}</p>
           </div>
           <QuickAddButton variantId={variant.id} productName={product.name} stockStatus={variant.stockStatus} />
         </div>

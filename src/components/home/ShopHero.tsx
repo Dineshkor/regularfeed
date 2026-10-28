@@ -9,20 +9,14 @@ import { useRef } from "react";
 import { ProductArt } from "@/components/home/ProductArt";
 import { QuickAddButton } from "@/components/shop/QuickAddButton";
 import { buttonStyles } from "@/components/ui/Button";
+import { HeroDateline } from "@/components/ui/HeroDateline";
 import {
-  catalogProducts,
+  bestSellers,
   defaultVariant,
   formatInr,
+  type CatalogProduct,
 } from "@/lib/catalog";
 import { marigoldPhoto } from "@/lib/eatery-media";
-
-const heroSlugs = ["gahat-dal", "galgal-pickle", "pahadi-ghee"];
-const heroProducts = heroSlugs
-  .map((slug) => catalogProducts.find((product) => product.slug === slug))
-  .filter((product) => product !== undefined);
-const shelfFavourite = catalogProducts.find(
-  (product) => product.slug === "wild-forest-honey",
-);
 
 const positions = [
   "left-[8%] top-[3%] w-[58%] rotate-[-6deg] z-20",
@@ -30,7 +24,15 @@ const positions = [
   "bottom-[1%] left-[27%] w-[49%] rotate-[2deg] z-30",
 ];
 
-export function ShopHero() {
+export function ShopHero({ products }: { products: CatalogProduct[] }) {
+  const picks = [...bestSellers(products, 4)];
+  for (const product of products) {
+    if (picks.length >= 3) break;
+    if (!picks.some((pick) => pick.id === product.id)) picks.push(product);
+  }
+  const heroProducts = picks.slice(0, 3);
+  const shelfFavourite = picks[0] ?? null;
+
   const reducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -75,17 +77,15 @@ export function ShopHero() {
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="flex items-center gap-3 text-[0.62rem] font-bold uppercase tracking-[0.25em] text-saffron-300"
           >
-            <span className="h-px w-10 bg-saffron-400/70" />
-            The hill pantry · Shama, Bageshwar
+            <HeroDateline>The hill pantry · Shama, Bageshwar</HeroDateline>
           </motion.p>
 
           <motion.h1
             initial={reducedMotion ? false : { opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.18, ease: [0.2, 0.7, 0.2, 1] }}
-            className="mt-6 font-serif text-[clamp(4.25rem,9vw,8rem)] leading-[0.76] tracking-[-0.07em] text-ivory-50"
+            className="hero-display mt-6 font-serif text-[clamp(4.25rem,9vw,8rem)] leading-[0.82] tracking-[-0.045em] text-ivory-50"
           >
             From these{" "}
             <span className="block pl-[0.37em] italic text-saffron-300">hills.</span>{" "}

@@ -18,11 +18,11 @@ import { ProductArt } from "@/components/home/ProductArt";
 import { buttonStyles } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import {
-  catalogProducts,
   defaultVariant,
   formatInr,
   type CatalogProduct,
 } from "@/lib/catalog";
+import { getCatalog } from "@/lib/catalog-source";
 import { dayPhotos, galleryPhotos } from "@/lib/eatery-media";
 
 export const metadata: Metadata = {
@@ -53,9 +53,20 @@ const waypoints = [
 ];
 
 const shelfSlugs = ["wild-forest-honey", "pahadi-rajma", "timur-pepper"];
-const shelfProducts = shelfSlugs
-  .map((slug) => catalogProducts.find((product) => product.slug === slug))
-  .filter((product): product is CatalogProduct => product !== undefined);
+
+function pickShelfProducts(products: CatalogProduct[]): CatalogProduct[] {
+  const preferred = shelfSlugs
+    .map((slug) => products.find((product) => product.slug === slug))
+    .filter((product): product is CatalogProduct => product !== undefined);
+
+  if (preferred.length >= 3) return preferred.slice(0, 3);
+
+  const fillers = products.filter(
+    (product) => !preferred.some((picked) => picked.id === product.id),
+  );
+
+  return [...preferred, ...fillers].slice(0, 3);
+}
 
 const packingRows = [
   ["Small batches", "Packed by hand, around the season"],
@@ -157,7 +168,9 @@ function Chapter({
   );
 }
 
-function PantryShelf() {
+function PantryShelf({ products }: { products: CatalogProduct[] }) {
+  if (!products.length) return null;
+
   return (
     <div className="rounded-[1.6rem] border border-forest-900/10 bg-ivory-50 p-5 sm:p-6">
       <div className="flex items-center justify-between gap-4">
@@ -167,7 +180,7 @@ function PantryShelf() {
         <span className="h-1.5 w-1.5 rounded-full bg-saffron-400" aria-hidden="true" />
       </div>
       <div className="mt-5 grid grid-cols-3 gap-3">
-        {shelfProducts.map((product, index) => {
+        {products.map((product, index) => {
           const tint = ["bg-saffron-200/70", "bg-terracotta-300/40", "bg-forest-100"][index];
           const variant = defaultVariant(product);
 
@@ -217,7 +230,10 @@ function PantryShelf() {
   );
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { products } = await getCatalog();
+  const shelfProducts = pickShelfProducts(products);
+
   return (
     <div className="bg-ivory-100 text-forest-950">
       <header className="relative isolate overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-36">
@@ -377,7 +393,7 @@ export default function AboutPage() {
                 title="Honey, mandua, rajma, timur."
                 copy="The shop began with the family pantry. Honey from the forest ridges, mandua ground at the local chakki, rajma from fields we can point at from the road. Friends asked for a kilo here and a bottle there, and the post office did the rest. Today the same table packs every order in small batches."
               >
-                <PantryShelf />
+                <PantryShelf products={shelfProducts} />
               </Chapter>
             </Reveal>
 

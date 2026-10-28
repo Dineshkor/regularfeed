@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { RestaurantHeader } from "@/components/layout/RestaurantHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 
 /**
  * Layout for The Click Eatery section. Distinct header from the shop site;
@@ -15,6 +16,7 @@ export default function RestaurantLayout({ children }: { children: ReactNode }) 
         {children}
       </main>
       <SiteFooter />
+      <WhatsAppButton />
     </>
   );
 }
