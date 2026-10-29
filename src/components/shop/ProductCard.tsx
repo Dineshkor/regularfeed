@@ -2,7 +2,7 @@ import { ArrowUpRight, Flame } from "lucide-react";
 import Link from "next/link";
 
 import { ProductArt } from "@/components/home/ProductArt";
-import { QuickAddButton } from "@/components/shop/QuickAddButton";
+import { AddToCartControls } from "@/components/shop/AddToCartControls";
 import {
   defaultVariant,
   formatInr,
@@ -83,12 +83,12 @@ export function ProductCard({
         </div>
         <p className="mt-3 text-[0.84rem] leading-6 text-stone-600">{product.tagline}</p>
 
-        <div className="mt-auto flex items-end justify-between gap-4 pt-6">
+        <div className="mt-auto pt-6">
           <div>
             <p className="font-serif text-2xl tracking-[-0.03em] text-forest-950">{formatInr(variant.priceInr)}</p>
             <p className="mt-0.5 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-stone-500">{unavailable ? stockLabel(variant.stockStatus) : `From ${variant.label}`}</p>
           </div>
-          <QuickAddButton variantId={variant.id} productName={product.name} stockStatus={variant.stockStatus} />
+          <AddToCartControls className="mt-4" variantId={variant.id} productName={product.name} stockStatus={variant.stockStatus} />
         </div>
       </div>
     </article>

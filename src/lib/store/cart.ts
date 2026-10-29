@@ -8,6 +8,21 @@ export type CartItem = {
   qty: number;
 };
 
+export const CART_ADDED_EVENT = "himalaya:cart-added";
+
+export type CartAddedDetail = {
+  productName: string;
+  qty: number;
+};
+
+/** Tells the header badge and the confirmation toast that a basket entry landed. */
+export function announceCartAdd(detail: CartAddedDetail) {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(
+    new CustomEvent<CartAddedDetail>(CART_ADDED_EVENT, { detail }),
+  );
+}
+
 type CartState = {
   items: CartItem[];
   addItem: (variantId: string, qty?: number) => void;

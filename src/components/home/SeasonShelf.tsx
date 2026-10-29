@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { ProductArt } from "@/components/home/ProductArt";
 import { Reveal } from "@/components/home/Reveal";
-import { QuickAddButton } from "@/components/shop/QuickAddButton";
+import { AddToCartControls } from "@/components/shop/AddToCartControls";
 import { Container } from "@/components/ui/Container";
 import {
   defaultVariant,
@@ -131,7 +131,7 @@ export function SeasonShelf({
                       </p>
                     ) : null}
 
-                    <div className="mt-auto flex items-end justify-between gap-3 pt-6">
+                    <div className="mt-auto pt-6">
                       <div>
                         <p className="font-serif text-2xl tracking-[-0.03em] text-forest-950">
                           {formatInr(variant.priceInr)}
@@ -140,7 +140,8 @@ export function SeasonShelf({
                           {variant.label} · small lot
                         </p>
                       </div>
-                      <QuickAddButton
+                      <AddToCartControls
+                        className="mt-4"
                         variantId={variant.id}
                         productName={product.name}
                         stockStatus={variant.stockStatus}

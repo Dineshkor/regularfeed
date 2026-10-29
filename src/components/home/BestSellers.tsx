@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { ProductArt } from "@/components/home/ProductArt";
 import { Reveal } from "@/components/home/Reveal";
+import { AddToCartControls } from "@/components/shop/AddToCartControls";
 import { QuickAddButton } from "@/components/shop/QuickAddButton";
 import { Container } from "@/components/ui/Container";
 import {
@@ -134,16 +135,19 @@ export function BestSellers({
                   {first.tagline}
                 </p>
 
-                <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-forest-900/12 pt-5">
-                  <div>
-                    <p className="font-serif text-2xl tracking-[-0.03em]">
-                      {formatInr(firstVariant.priceInr)}
-                    </p>
-                    <p className="mt-0.5 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-stone-500">
-                      {firstVariant.label} · {stockLabel(firstVariant.stockStatus)}
-                    </p>
+                <div className="mt-6 border-t border-forest-900/12 pt-5">
+                  <div className="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                      <p className="font-serif text-2xl tracking-[-0.03em]">
+                        {formatInr(firstVariant.priceInr)}
+                      </p>
+                      <p className="mt-0.5 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-stone-500">
+                        {firstVariant.label} · {stockLabel(firstVariant.stockStatus)}
+                      </p>
+                    </div>
                   </div>
-                  <QuickAddButton
+                  <AddToCartControls
+                    className="mt-4"
                     variantId={firstVariant.id}
                     productName={first.name}
                     stockStatus={firstVariant.stockStatus}

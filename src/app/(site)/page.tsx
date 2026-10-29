@@ -14,6 +14,7 @@ import Link from "next/link";
 
 import { BestSellers } from "@/components/home/BestSellers";
 import { HotShelf } from "@/components/home/HotShelf";
+import { PantryGrid } from "@/components/home/PantryGrid";
 import { PantryIndex } from "@/components/home/PantryIndex";
 import { Reveal } from "@/components/home/Reveal";
 import { SeasonShelf } from "@/components/home/SeasonShelf";
@@ -280,6 +281,7 @@ export default async function HomePage() {
       <PantryIndex categories={catalog.categories} products={catalog.products} />
       <BestSellers categories={catalog.categories} products={catalog.products} />
       <SeasonShelf categories={catalog.categories} products={catalog.products} />
+      <PantryGrid products={catalog.products} />
       <EateryInterlude />
       <StorySection />
       <HowOrderingWorks />
