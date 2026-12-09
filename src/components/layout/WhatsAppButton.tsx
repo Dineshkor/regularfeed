@@ -5,7 +5,7 @@ export function WhatsAppButton() {
   const { WHATSAPP_NUMBER } = getBusinessEnv();
   const href = buildWhatsAppUrl(
     WHATSAPP_NUMBER,
-    "Hello Himalaya Products, I have a question.",
+    "Hello Regular Feed, I have a question.",
   );
 
   if (!href) {
@@ -17,7 +17,7 @@ export function WhatsAppButton() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Himalaya Products on WhatsApp"
+      aria-label="Chat with Regular Feed on WhatsApp"
       className="fixed bottom-[calc(env(safe-area-inset-bottom)+1.25rem)] right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-forest-900 text-ivory-50 shadow-[0_18px_40px_-18px_rgba(14,29,22,0.8)] ring-1 ring-ivory-50/20 transition-transform duration-200 hover:-translate-y-0.5 hover:bg-forest-800 focus-visible:-translate-y-0.5 sm:right-6"
     >
       <svg

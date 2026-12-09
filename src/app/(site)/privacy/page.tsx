@@ -5,10 +5,10 @@ import { PolicyLink, PolicySheet } from "@/components/policies/PolicySheet";
 export const metadata: Metadata = {
   title: "Privacy",
   description:
-    "What Himalaya Products stores, what stays in your browser, and how order details are used. The plain-language privacy policy for this site.",
+    "What Regular Feed stores, what stays in your browser, and how order details are used. The plain-language privacy policy for this site.",
   alternates: { canonical: "/privacy" },
   openGraph: {
-    title: "Privacy — Himalaya Products",
+    title: "Privacy — Regular Feed",
     description:
       "No account, no ad trackers, and a basket that stays on your device until you send an order.",
     url: "/privacy",

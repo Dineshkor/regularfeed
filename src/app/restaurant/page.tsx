@@ -4,6 +4,8 @@ import { AmbienceGallery } from "@/components/eatery/AmbienceGallery";
 import { DayJourney } from "@/components/eatery/DayJourney";
 import { EateryIntro } from "@/components/eatery/EateryIntro";
 import { MenuPreview } from "@/components/eatery/MenuPreview";
+import { ScrollProgress } from "@/components/eatery/ScrollProgress";
+import { ValleyWindow } from "@/components/eatery/ValleyWindow";
 import { VideoMoments } from "@/components/eatery/VideoMoments";
 import { VisitSection } from "@/components/eatery/VisitSection";
 import { getSiteUrl } from "@/lib/env";
@@ -56,7 +58,9 @@ export default function RestaurantPage() {
   return (
     <>
       <RestaurantJsonLd />
+      <ScrollProgress />
       <EateryIntro />
+      <ValleyWindow />
       <DayJourney />
       <MenuPreview />
       <VideoMoments />

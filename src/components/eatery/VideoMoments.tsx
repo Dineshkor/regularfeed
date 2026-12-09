@@ -11,8 +11,11 @@ import {
   featureClip,
   type EateryClip,
 } from "@/lib/eatery-media";
+import { useScrollScene, type SceneSetup } from "@/lib/gsap-client";
 import { cn } from "@/lib/utils";
 import { useCapability } from "@/lib/use-capability";
+
+import { TiltCard } from "./TiltCard";
 
 /**
  * A lazy <video>: nothing loads until the poster scrolls near the viewport,
@@ -162,7 +165,9 @@ export function VideoMoments() {
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-5">
               {beautyClips.map((clip) => (
-                <LazyClip key={clip.src} clip={clip} className="aspect-[3/4]" />
+                <TiltCard key={clip.src} className="rounded-3xl">
+                  <LazyClip clip={clip} className="aspect-[3/4]" />
+                </TiltCard>
               ))}
             </div>
             <p className="mt-4 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ivory-100/40">
@@ -171,25 +176,74 @@ export function VideoMoments() {
           </div>
         </Reveal>
 
-        <Reveal>
-          <div className="relative mt-20 overflow-hidden rounded-3xl border border-ivory-50/10 sm:mt-28">
-            <div className="relative aspect-[16/9] sm:aspect-[21/9]">
-              <Image
-                src={dayPhotos.evening.src}
-                alt={dayPhotos.evening.alt}
-                fill
-                sizes="(min-width: 1152px) 1088px, 92vw"
-                quality={82}
-                className="object-cover object-center"
-              />
-            </div>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/20 to-transparent" aria-hidden="true" />
-            <p className="absolute inset-x-0 bottom-0 p-6 pb-5 text-center font-serif text-xl italic tracking-[-0.02em] text-ivory-50 sm:p-8 sm:text-2xl">
-              “Sit long. Talk much. The mountains are not going anywhere.”
-            </p>
-          </div>
-        </Reveal>
+        <ScrubQuote />
       </div>
     </section>
+  );
+}
+
+const setupScrubQuote: SceneSetup = ({ gsap, SplitText }, root) => {
+  const quote = root.querySelector<HTMLElement>("[data-quote]");
+  const media = root.querySelector<HTMLElement>("[data-quote-media]");
+  if (!quote || !media) return;
+
+  const split = SplitText.create(quote, { type: "words" });
+
+  // Words light up one by one as the band crosses the screen.
+  gsap.fromTo(
+    split.words,
+    { opacity: 0.16 },
+    {
+      opacity: 1,
+      ease: "none",
+      stagger: 0.12,
+      scrollTrigger: { trigger: root, start: "top 78%", end: "bottom 62%", scrub: true },
+    },
+  );
+
+  gsap.fromTo(
+    media,
+    { scale: 1.22, yPercent: -6 },
+    {
+      scale: 1,
+      yPercent: 6,
+      ease: "none",
+      scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: true },
+    },
+  );
+};
+
+/** Evening band whose quote fills in word by word with scroll. */
+function ScrubQuote() {
+  const ref = useRef<HTMLDivElement>(null);
+  useScrollScene(ref, setupScrubQuote);
+
+  return (
+    <figure
+      ref={ref}
+      className="relative mt-20 overflow-hidden rounded-3xl border border-ivory-50/10 sm:mt-28"
+    >
+      <div className="relative aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]">
+        <div data-quote-media className="absolute inset-0">
+          <Image
+            src={dayPhotos.evening.src}
+            alt={dayPhotos.evening.alt}
+            fill
+            sizes="(min-width: 1152px) 1088px, 92vw"
+            quality={82}
+            className="object-cover object-center"
+          />
+        </div>
+      </div>
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(14,29,22,0.25)_0%,rgba(14,29,22,0.55)_50%,rgba(14,29,22,0.92)_100%)]" aria-hidden="true" />
+      <blockquote className="absolute inset-0 flex items-end p-6 sm:p-10 lg:items-center lg:justify-center lg:p-16">
+        <p
+          data-quote
+          className="max-w-4xl font-serif text-[clamp(2rem,5.2vw,4.4rem)] leading-[1.02] tracking-[-0.04em] text-ivory-50 lg:text-center"
+        >
+          “Sit long. Talk much. <span className="italic text-saffron-300">The mountains are not going anywhere.</span>”
+        </p>
+      </blockquote>
+    </figure>
   );
 }

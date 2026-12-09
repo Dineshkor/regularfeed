@@ -34,7 +34,7 @@ const notoDevanagari = Noto_Sans_Devanagari({
 });
 
 const siteTitle =
-  "Himalaya Products | Hill pantry & The Click Eatery, Shama";
+  "Regular Feed | Hill pantry & The Click Eatery, Shama";
 
 const siteDescription =
   "Hill staples from Shama, Bageshwar — honey, millets, pulses, spices and pantry essentials — plus The Click Eatery, a small restaurant with a mountain view.";
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   description: siteDescription,
   applicationName: siteConfig.name,
   keywords: [
-    "Himalaya Products",
+    "Regular Feed",
     "The Click Eatery",
     "Shama",
     "Bageshwar",

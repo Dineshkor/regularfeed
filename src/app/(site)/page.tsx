@@ -176,7 +176,7 @@ function StorySection() {
             <span className="italic text-terracotta-600">travelled well.</span>
           </h2>
           <p className="mt-6 max-w-xl text-base leading-8 text-stone-600">
-            Himalaya Products began as the family pantry in Shama—jars of honey for winter, mandua ground at the local chakki, rajma from fields we can point at from the road. Friends asked for a kilo here, a bottle there, and the post office did the rest.
+            Regular Feed began as the family pantry in Shama—jars of honey for winter, mandua ground at the local chakki, rajma from fields we can point at from the road. Friends asked for a kilo here, a bottle there, and the post office did the rest.
           </p>
           <p className="mt-4 max-w-xl text-base leading-8 text-stone-600">
             Today the same kitchen packs your basket, and The Click Eatery feeds travellers who stop for the view. What reaches you is what we eat at home.
@@ -193,8 +193,8 @@ function StorySection() {
             <div className="rotate-2 rounded-3xl border border-dashed border-forest-900/25 bg-ivory-50 p-8 shadow-soft transition-transform duration-500 hover:rotate-0">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="font-serif text-2xl tracking-[-0.03em] text-forest-950">Himalaya Products</p>
-                  <p className="mt-1 font-hindi text-sm text-terracotta-800">हिमालया प्रोडक्ट्स</p>
+                  <p className="font-serif text-2xl tracking-[-0.03em] text-forest-950">Regular Feed</p>
+                  <p className="mt-1 font-hindi text-sm text-terracotta-800">रेगुलर फ़ीड</p>
                 </div>
                 <span className="flex h-16 w-16 -rotate-6 flex-col items-center justify-center rounded-full border-2 border-terracotta-600/50 text-terracotta-700" aria-hidden="true">
                   <span className="font-serif text-[0.65rem] font-bold uppercase tracking-[0.1em]">Shama</span>

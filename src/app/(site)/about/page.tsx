@@ -28,7 +28,7 @@ import { dayPhotos, galleryPhotos } from "@/lib/eatery-media";
 export const metadata: Metadata = {
   title: "Our story",
   description:
-    "The village, the pantry, and the table: how Himalaya Products and The Click Eatery grew from one family pantry in Shama, Bageshwar.",
+    "The village, the pantry, and the table: how Regular Feed and The Click Eatery grew from one family pantry in Shama, Bageshwar.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "Our story — the village, the pantry, the table",
@@ -175,7 +175,7 @@ function PantryShelf({ products }: { products: CatalogProduct[] }) {
     <div className="rounded-[1.6rem] border border-forest-900/10 bg-ivory-50 p-5 sm:p-6">
       <div className="flex items-center justify-between gap-4">
         <p className="text-[0.58rem] font-bold uppercase tracking-[0.2em] text-stone-500">
-          From the shelf · Himalaya Products
+          From the shelf · Regular Feed
         </p>
         <span className="h-1.5 w-1.5 rounded-full bg-saffron-400" aria-hidden="true" />
       </div>
@@ -267,7 +267,7 @@ export default async function AboutPage() {
               </span>
             </h1>
             <p className="hero-reveal mt-7 max-w-lg text-base leading-8 text-stone-600">
-              Himalaya Products began as the family pantry in Shama. The Click
+              Regular Feed began as the family pantry in Shama. The Click
               Eatery is the same kitchen with the door open and the valley in
               front of it. One family, three places to meet us.
             </p>
@@ -548,7 +548,7 @@ export default async function AboutPage() {
                 <div className="flex items-start justify-between gap-4 border-b border-dashed border-forest-900/25 pb-4">
                   <div>
                     <p className="font-serif text-2xl leading-none tracking-[-0.03em] text-forest-950">
-                      Himalaya Products
+                      Regular Feed
                     </p>
                     <p className="mt-1.5 text-[0.58rem] font-bold uppercase tracking-[0.18em] text-stone-500">
                       Packing slip · Shama

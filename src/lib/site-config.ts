@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "Himalaya Products",
+  name: "Regular Feed",
   restaurantName: "The Click Eatery",
   location: "Shama, Bageshwar, Uttarakhand",
   locationLine: "Shama · Bageshwar · Uttarakhand",

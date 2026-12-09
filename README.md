@@ -1,10 +1,10 @@
-# Himalaya Products
+# Regular Feed
 
 A small hill shop and eatery in **Shama, Bageshwar, Uttarakhand**.
 
 This repository contains:
 
-- **Himalaya Products** — a catalog and guest checkout for hill staples.
+- **Regular Feed** — a catalog and guest checkout for hill staples.
 - **The Click Eatery** — the restaurant story, menu, and visit information.
 
 The build is being delivered in phases. Phase 1 provides the foundation: design system, public shell, placeholder routes, Supabase schema, RLS, and sample data. Catalog, cart/checkout, admin, and restaurant ordering arrive in later phases.

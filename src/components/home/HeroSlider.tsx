@@ -118,7 +118,7 @@ export function HeroSlider() {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Himalaya Products highlights"
+      aria-label="Regular Feed highlights"
       className="relative isolate h-[92svh] max-h-[1100px] min-h-[580px] w-full overflow-hidden bg-forest-950 text-ivory-50"
     >
       <div

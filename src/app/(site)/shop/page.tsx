@@ -22,10 +22,10 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Shop Hill Provisions",
   description:
-    "Shop small-batch Bageshwar honey, ghee, gahat dal, hill rajma, mandua, pickles, chutneys, timur, buransh, and mountain tea from Himalaya Products in Shama.",
+    "Shop small-batch Bageshwar honey, ghee, gahat dal, hill rajma, mandua, pickles, chutneys, timur, buransh, and mountain tea from Regular Feed in Shama.",
   alternates: { canonical: "/shop" },
   openGraph: {
-    title: "The Hill Pantry · Himalaya Products",
+    title: "The Hill Pantry · Regular Feed",
     description:
       "Honey, ghee, dals, millets, pickles, chutneys, spices, and tea from around Shama, Bageshwar.",
     url: "/shop",

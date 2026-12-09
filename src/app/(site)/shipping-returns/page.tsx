@@ -5,10 +5,10 @@ import { PolicyLink, PolicySheet } from "@/components/policies/PolicySheet";
 export const metadata: Metadata = {
   title: "Shipping & returns",
   description:
-    "How Himalaya Products packs and ships orders from Shama, Bageshwar — delivery confirmation, charges, and what to do if something arrives wrong.",
+    "How Regular Feed packs and ships orders from Shama, Bageshwar — delivery confirmation, charges, and what to do if something arrives wrong.",
   alternates: { canonical: "/shipping-returns" },
   openGraph: {
-    title: "Shipping & returns — Himalaya Products",
+    title: "Shipping & returns — Regular Feed",
     description:
       "Packed in Shama, shipped across India. Delivery confirmation, seasonal stock, and returns in plain language.",
     url: "/shipping-returns",

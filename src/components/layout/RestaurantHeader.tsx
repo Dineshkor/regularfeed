@@ -70,7 +70,7 @@ export function RestaurantHeader() {
                 The Click Eatery
               </span>
               <span className="mt-1 text-[0.5rem] font-bold uppercase leading-none tracking-[0.28em] text-saffron-300">
-                A Himalaya Products table
+                A Regular Feed table
               </span>
             </span>
           </Link>
@@ -149,7 +149,7 @@ export function RestaurantHeader() {
               <span className="flex flex-col">
                 <span className="font-serif text-xl leading-none">The Click Eatery</span>
                 <span className="mt-1 text-[0.5rem] font-bold uppercase leading-none tracking-[0.28em] text-saffron-300">
-                  A Himalaya Products table
+                  A Regular Feed table
                 </span>
               </span>
             </span>

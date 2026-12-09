@@ -4,7 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
-import { MountainMark } from "@/components/brand/MountainMark";
+import { FeedMark } from "@/components/brand/FeedMark";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { getAdminSession } from "@/lib/admin/auth";
 import { isSupabaseConfigured } from "@/lib/env";
@@ -195,7 +195,7 @@ export default function AdminLoginPage({
 
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ivory-50/15 pt-6 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ivory-100/50">
               <span className="flex items-center gap-2">
-                <MountainMark className="h-6 w-6" />
+                <FeedMark className="h-6 w-6" />
                 Shama · Bageshwar
               </span>
               <span className="flex items-center gap-2">
@@ -207,7 +207,7 @@ export default function AdminLoginPage({
 
           <div className="relative flex items-center justify-between gap-4 border-t border-ivory-50/15 pt-6">
             <p className="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-ivory-100/45">
-              Himalaya Products
+              Regular Feed
             </p>
             <Link
               href="/"

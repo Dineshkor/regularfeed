@@ -5,10 +5,10 @@ import { PolicyLink, PolicySheet } from "@/components/policies/PolicySheet";
 export const metadata: Metadata = {
   title: "Terms",
   description:
-    "The plain-language terms for using the Himalaya Products site, ordering from the Shama pantry, and visiting The Click Eatery.",
+    "The plain-language terms for using the Regular Feed site, ordering from the Shama pantry, and visiting The Click Eatery.",
   alternates: { canonical: "/terms" },
   openGraph: {
-    title: "Terms — Himalaya Products",
+    title: "Terms — Regular Feed",
     description:
       "Prices, orders, delivery, the eatery, and your consumer rights — in plain language.",
     url: "/terms",
@@ -33,10 +33,10 @@ export default function TermsPage() {
           title: "Who we are",
           body: (
             <p>
-              Himalaya Products is a family pantry and shop in Shama,
+              Regular Feed is a family pantry and shop in Shama,
               Bageshwar, Uttarakhand. The Click Eatery is the same family&apos;s
               restaurant. In these terms, &ldquo;we&rdquo; and &ldquo;us&rdquo;
-              mean Himalaya Products.
+              mean Regular Feed.
             </p>
           ),
         },
@@ -138,7 +138,7 @@ export default function TermsPage() {
           body: (
             <p>
               The photographs, illustrations, and text on this site belong to
-              Himalaya Products and the family. Please don&apos;t reuse them
+              Regular Feed and the family. Please don&apos;t reuse them
               commercially without permission.
             </p>
           ),

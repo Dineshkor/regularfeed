@@ -1,42 +1,19 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
-import * as THREE from "three";
+import { useEffect, useRef } from "react";
 
-const COUNT = 72;
-const COLOR = new THREE.Color("#f0c878");
+type Mote = {
+  x: number;
+  y: number;
+  radius: number;
+  speed: number;
+  sway: number;
+  phase: number;
+  pushX: number;
+  pushY: number;
+};
 
-/** Soft round sprite — raw points render as hard squares without it. */
-function createGlowTexture(): THREE.CanvasTexture {
-  const size = 64;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-
-  if (ctx) {
-    const gradient = ctx.createRadialGradient(
-      size / 2,
-      size / 2,
-      0,
-      size / 2,
-      size / 2,
-      size / 2,
-    );
-    gradient.addColorStop(0, "rgba(255, 244, 210, 1)");
-    gradient.addColorStop(0.3, "rgba(240, 200, 120, 0.55)");
-    gradient.addColorStop(1, "rgba(240, 200, 120, 0)");
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, size, size);
-  }
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
-}
-
-/** Deterministic PRNG so the mote field is stable across renders (pure). */
+/** Deterministic PRNG so the mote field is the same on every visit. */
 function mulberry32(seed: number): () => number {
   let a = seed;
   return () => {
@@ -48,73 +25,163 @@ function mulberry32(seed: number): () => number {
   };
 }
 
-/** Drifting ember-like motes; one shared geometry, per-frame group motion. */
-function Motes() {
-  const groupRef = useRef<THREE.Points>(null);
-  const glow = useMemo(() => createGlowTexture(), []);
-
-  const { positions, sizes } = useMemo(() => {
-    const rand = mulberry32(1349); // fixed seed keeps the mote field stable
-    const positions = new Float32Array(COUNT * 3);
-    const sizes = new Float32Array(COUNT);
-
-    for (let i = 0; i < COUNT; i += 1) {
-      positions[i * 3] = (rand() - 0.5) * 10;
-      positions[i * 3 + 1] = (rand() - 0.5) * 7;
-      positions[i * 3 + 2] = (rand() - 0.5) * 4;
-      sizes[i] = 0.06 + rand() * 0.09;
-    }
-
-    return { positions, sizes };
-  }, []);
-
-  useFrame((state) => {
-    const group = groupRef.current;
-    if (!group) return;
-
-    const t = state.clock.elapsedTime;
-    group.rotation.y = t * 0.02;
-    group.position.y = Math.sin(t * 0.18) * 0.22;
-  });
-
-  return (
-    <points ref={groupRef}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions, 3]}
-        />
-        <bufferAttribute attach="attributes-size" args={[sizes, 1]} />
-      </bufferGeometry>
-      <pointsMaterial
-        map={glow}
-        color={COLOR}
-        size={0.14}
-        sizeAttenuation
-        transparent
-        opacity={0.62}
-        depthWrite={false}
-        blending={THREE.AdditiveBlending}
-      />
-    </points>
-  );
+/** One pre-rendered glow, stamped with drawImage — far cheaper than gradients per frame. */
+function createSprite(): HTMLCanvasElement {
+  const size = 64;
+  const sprite = document.createElement("canvas");
+  sprite.width = size;
+  sprite.height = size;
+  const ctx = sprite.getContext("2d");
+  if (ctx) {
+    const glow = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    glow.addColorStop(0, "rgba(255, 244, 210, 1)");
+    glow.addColorStop(0.28, "rgba(240, 200, 120, 0.55)");
+    glow.addColorStop(1, "rgba(240, 200, 120, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, size, size);
+  }
+  return sprite;
 }
 
 /**
- * Lazy decorative canvas over the eatery intro photo. Mounted only on capable
- * devices after the page has settled, so it can never block first paint.
+ * Warm motes drifting up through the eatery hero, scattering away from the
+ * cursor on pointer devices. Plain 2D canvas: no WebGL, pauses whenever the
+ * hero is off-screen or the tab is hidden.
  */
 export default function Fireflies() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+
+    const sprite = createSprite();
+    const rand = mulberry32(1349);
+    const pointer = { x: -9999, y: -9999 };
+    let motes: Mote[] = [];
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let visible = true;
+    let last = performance.now();
+
+    function resize() {
+      if (!canvas || !ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = width < 640 ? 34 : 64;
+      if (motes.length !== count) {
+        motes = Array.from({ length: count }, () => ({
+          x: rand() * width,
+          y: rand() * height,
+          radius: 3 + rand() * 7,
+          speed: 6 + rand() * 16,
+          sway: 8 + rand() * 22,
+          phase: rand() * Math.PI * 2,
+          pushX: 0,
+          pushY: 0,
+        }));
+      }
+    }
+
+    function tick(now: number) {
+      if (!ctx) return;
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      const t = now / 1000;
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = "lighter";
+
+      for (const mote of motes) {
+        mote.y -= mote.speed * dt;
+        if (mote.y < -20) {
+          mote.y = height + 20;
+          mote.x = rand() * width;
+        }
+
+        const dx = mote.x - pointer.x;
+        const dy = mote.y - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance < 140 && distance > 0.1) {
+          const force = (1 - distance / 140) * 260 * dt;
+          mote.pushX += (dx / distance) * force;
+          mote.pushY += (dy / distance) * force;
+        }
+        mote.pushX *= 0.94;
+        mote.pushY *= 0.94;
+
+        const x = mote.x + Math.sin(t * 0.6 + mote.phase) * mote.sway + mote.pushX;
+        const y = mote.y + mote.pushY;
+        const flicker = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.3 + mote.phase * 3));
+        const size = mote.radius * 2 * (0.75 + flicker * 0.35);
+
+        ctx.globalAlpha = 0.62 * flicker;
+        ctx.drawImage(sprite, x - size / 2, y - size / 2, size, size);
+      }
+
+      ctx.globalAlpha = 1;
+      frame = requestAnimationFrame(tick);
+    }
+
+    function start() {
+      if (frame || !visible || document.hidden) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+
+    function onPointerMove(event: PointerEvent) {
+      if (event.pointerType !== "mouse" || !canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+    }
+
+    function onVisibility() {
+      if (document.hidden) stop();
+      else start();
+    }
+
+    resize();
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
+
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start();
+      else stop();
+    });
+    intersection.observe(canvas);
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.addEventListener("visibilitychange", onVisibility);
+    start();
+
+    return () => {
+      stop();
+      resizeObserver.disconnect();
+      intersection.disconnect();
+      window.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
   return (
-    <Canvas
-      className="pointer-events-none"
-      gl={{ antialias: false, alpha: true, powerPreference: "low-power" }}
-      dpr={[1, 1.5]}
-      frameloop="always"
-      camera={{ position: [0, 0, 6], fov: 60 }}
-      style={{ position: "absolute", inset: 0 }}
-    >
-      <Motes />
-    </Canvas>
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      aria-hidden="true"
+    />
   );
 }

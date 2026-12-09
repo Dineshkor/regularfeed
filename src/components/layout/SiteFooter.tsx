@@ -12,7 +12,7 @@ export function SiteFooter() {
   const business = getBusinessEnv();
   const whatsappUrl = buildWhatsAppUrl(
     business.WHATSAPP_NUMBER,
-    "Hello Himalaya Products, I have a question.",
+    "Hello Regular Feed, I have a question.",
   );
   const phoneHref = business.BUSINESS_PHONE
     ? `tel:${business.BUSINESS_PHONE.replace(/[^\d+]/g, "")}`
@@ -25,10 +25,10 @@ export function SiteFooter() {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-14 left-1/2 -translate-x-1/2 select-none font-serif text-[22vw] leading-none text-ivory-50/[0.035]"
+        className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-serif text-[15vw] leading-none text-ivory-50/[0.035]"
         aria-hidden="true"
       >
-        Himalaya
+        Regular <span className="italic">Feed</span>
       </div>
 
       <Container className="relative py-16 sm:py-20">

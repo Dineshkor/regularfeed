@@ -18,7 +18,37 @@ import { heroPhoto, wideClip } from "@/lib/eatery-media";
 import { siteConfig } from "@/lib/site-config";
 import { useCapability } from "@/lib/use-capability";
 
+import { TiltCard } from "./TiltCard";
+
 const Fireflies = dynamic(() => import("./Fireflies"), { ssr: false });
+
+/**
+ * Letters rise one by one from behind their word's mask. Pure CSS, so the
+ * title animates from the very first paint and needs no JavaScript.
+ */
+function RisingWords({ text, startMs }: { text: string; startMs: number }) {
+  const words = text.split(" ");
+  const offsets = words.map((_, i) =>
+    words.slice(0, i).reduce((total, word) => total + word.length, 0),
+  );
+
+  return words.map((word, wordIndex) => (
+    <span key={`${word}-${wordIndex}`}>
+      {wordIndex > 0 ? " " : null}
+      <span className="split-word-mask inline-block overflow-hidden align-bottom">
+        {[...word].map((letter, i) => (
+          <span
+            key={`${letter}-${i}`}
+            className="char-rise"
+            style={{ animationDelay: `${startMs + (offsets[wordIndex] + i) * 45}ms` }}
+          >
+            {letter}
+          </span>
+        ))}
+      </span>
+    </span>
+  ));
+}
 
 const reveal = {
   hidden: {},
@@ -48,6 +78,9 @@ export function EateryIntro() {
   const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
   const mediaScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.12]);
   const panelY = useTransform(scrollYProgress, [0, 1], ["-2%", "5%"]);
+  // The copy lifts away and fades as the next scene takes over.
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-22%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   useEffect(() => {
     if (tier !== "high" || noMotion) return;
@@ -127,15 +160,25 @@ export function EateryIntro() {
 
       <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:pb-20 lg:pt-28">
         <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.82fr]">
-          <motion.div variants={reveal} initial={noMotion ? false : "hidden"} animate="show">
+          <motion.div
+            variants={reveal}
+            initial={noMotion ? false : "hidden"}
+            animate="show"
+            style={noMotion ? undefined : { y: contentY, opacity: contentOpacity }}
+          >
             <motion.p variants={revealLine}>
               <HeroDateline>A table with a view · {siteConfig.locationLine}</HeroDateline>
             </motion.p>
 
-            <motion.h1 variants={revealLine} className="hero-display mt-7 font-serif text-[clamp(4.2rem,11vw,7.5rem)] leading-[0.8] tracking-[-0.045em]">
-              The Click{" "}
-              <span className="mt-3 block pl-[0.42em] italic text-saffron-300">Eatery.</span>
-            </motion.h1>
+            <h1 className="hero-display mt-7 font-serif text-[clamp(4.2rem,11vw,7.5rem)] leading-[0.8] tracking-[-0.045em]">
+              <span className="sr-only">The Click Eatery.</span>
+              <span aria-hidden="true" className="block">
+                <RisingWords text="The Click" startMs={260} />
+              </span>
+              <span aria-hidden="true" className="mt-3 block pl-[0.42em] italic text-saffron-300">
+                <RisingWords text="Eatery." startMs={520} />
+              </span>
+            </h1>
 
             <motion.div variants={revealLine} className="mt-8 max-w-xl border-l border-saffron-400/60 pl-5">
               <p className="font-serif text-2xl italic leading-tight tracking-[-0.025em] text-ivory-50 sm:text-3xl">
@@ -164,6 +207,7 @@ export function EateryIntro() {
             transition={{ duration: 0.9, delay: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
             className="relative hidden lg:block"
           >
+            <TiltCard className="rounded-[1.75rem]" maxTilt={6}>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-ivory-50/15 shadow-[0_50px_100px_-35px_rgba(0,0,0,0.8)]">
               <motion.div
                 className="absolute -inset-y-[6%] inset-x-0"
@@ -191,6 +235,7 @@ export function EateryIntro() {
                 Order the momos. Keep the view.
               </p>
             </div>
+            </TiltCard>
 
             <div className="absolute -left-16 bottom-10 w-40 -rotate-[4deg] transition-transform duration-500 hover:rotate-0">
               <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-ivory-50/25 bg-forest-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.75)]">

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Himalaya Products and The Click Eatery in Shama, Bageshwar, Uttarakhand";
+  "Regular Feed and The Click Eatery in Shama, Bageshwar, Uttarakhand";
 
 export const size = {
   width: 1200,
@@ -112,7 +112,7 @@ export default function OpenGraphImage() {
                 fontWeight: 800,
               }}
             >
-              HP
+              RF
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div
@@ -123,7 +123,7 @@ export default function OpenGraphImage() {
                   lineHeight: 1,
                 }}
               >
-                Himalaya Products
+                Regular Feed
               </div>
               <div
                 style={{

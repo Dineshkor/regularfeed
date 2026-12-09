@@ -171,6 +171,21 @@
     animation: float-cue 2.4s ease-in-out infinite;
   }
 
+  /*
+   * SplitText word masks. The padding gives italic overhangs and descenders
+   * room inside the clip; the negative margin cancels it so spacing is unchanged.
+   */
+  .split-word-mask {
+    padding: 0.22em 0.1em;
+    margin: -0.22em -0.1em;
+  }
+
+  /* Hero title letters rise from behind their word mask on first paint. */
+  .char-rise {
+    display: inline-block;
+    animation: char-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
   /* Keeps large hero text readable over bright photo areas. */
   .hero-text-shadow {
     text-shadow:
@@ -225,6 +240,16 @@
   50% {
     transform: translateY(6px);
     opacity: 0.5;
+  }
+}
+
+@keyframes char-rise {
+  from {
+    transform: translateY(165%) rotate(9deg);
+  }
+
+  to {
+    transform: translateY(0) rotate(0deg);
   }
 }
 

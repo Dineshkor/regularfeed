@@ -277,7 +277,7 @@ export default function ContactPage() {
                   The Click Eatery
                 </p>
                 <p className="mt-1.5 text-[0.55rem] font-bold uppercase tracking-[0.18em] text-saffron-300">
-                  A Himalaya Products table
+                  A Regular Feed table
                 </p>
                 <p className="mt-2 text-[0.7rem] leading-5 text-ivory-100/65">
                   {addressLines[0]}

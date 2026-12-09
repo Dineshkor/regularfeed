@@ -48,7 +48,7 @@ export function ShopHero({ products }: { products: CatalogProduct[] }) {
   return (
     <section
       ref={sectionRef}
-      aria-label="Himalaya Products — hill provisions"
+      aria-label="Regular Feed — hill provisions"
       className="relative isolate min-h-[100svh] overflow-hidden bg-forest-950 text-ivory-50"
     >
       <motion.div
