@@ -44,6 +44,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Records that this app follows the security-only upgrade track.
+    agentUpgrade: "security",
+  },
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
