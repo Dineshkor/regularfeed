@@ -18,6 +18,7 @@ import { PantryGrid } from "@/components/home/PantryGrid";
 import { PantryIndex } from "@/components/home/PantryIndex";
 import { Reveal } from "@/components/home/Reveal";
 import { SeasonShelf } from "@/components/home/SeasonShelf";
+import { TrustBar } from "@/components/home/TrustBar";
 import { ShopHero } from "@/components/home/ShopHero";
 import { buttonStyles } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -276,6 +277,7 @@ export default async function HomePage() {
   return (
     <>
       <ShopHero products={catalog.products} />
+      <TrustBar />
       <MarqueeStrip />
       <HotShelf categories={catalog.categories} products={catalog.products} />
       <PantryIndex categories={catalog.categories} products={catalog.products} />

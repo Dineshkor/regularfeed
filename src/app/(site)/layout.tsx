@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
+import { BasketBarLoader } from "@/components/cart/BasketBarLoader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
@@ -17,6 +18,9 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       </main>
       <SiteFooter />
       <WhatsAppButton />
+      <Suspense fallback={null}>
+        <BasketBarLoader />
+      </Suspense>
     </>
   );
 }

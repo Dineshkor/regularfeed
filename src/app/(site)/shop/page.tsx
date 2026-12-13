@@ -118,7 +118,7 @@ export default async function ShopPage({
             </div>
           </div>
 
-          <div className="relative mx-auto h-[25rem] w-full max-w-[31rem] sm:h-[32rem]" aria-label="Featured hill provisions">
+          <div className="relative mx-auto hidden h-[32rem] w-full max-w-[31rem] sm:block" aria-label="Featured hill provisions">
             <div className="absolute inset-6 rounded-[50%] border border-ivory-50/15" aria-hidden="true" />
             <div className="absolute inset-16 rounded-[50%] border border-saffron-300/20" aria-hidden="true" />
             {featured.map((product, index) => {

@@ -69,12 +69,12 @@ export function SeasonShelf({
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-5">
+        <div className="-mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden">
           {shelf.map((product, index) => {
             const variant = defaultVariant(product);
 
             return (
-              <Reveal key={product.slug} delay={index * 0.07} className="h-full">
+              <Reveal key={product.slug} delay={index * 0.07} className="h-full w-[80%] max-w-[20rem] shrink-0 snap-center sm:w-auto sm:max-w-none">
                 <article className="group flex h-full flex-col">
                   <div
                     className={cn(
@@ -99,7 +99,7 @@ export function SeasonShelf({
                         className="h-44 w-auto drop-shadow-[0_24px_20px_rgba(14,29,22,0.18)] transition-transform duration-500 group-hover:-rotate-2 group-hover:scale-[1.03]"
                       />
                     </div>
-                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-forest-900/12 pt-3 text-[0.52rem] font-bold uppercase tracking-[0.16em] text-forest-900/55">
+                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-forest-900/12 pt-3 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-forest-900/60">
                       <span>
                         {categoryNameBySlug.get(product.categorySlug) ??
                           product.categorySlug}
@@ -119,7 +119,7 @@ export function SeasonShelf({
                         </p>
                       </div>
                       {variant.stockStatus !== "in_stock" ? (
-                        <span className="mt-0.5 shrink-0 rounded-full border border-forest-900/15 px-2.5 py-1 text-[0.52rem] font-bold uppercase tracking-[0.12em] text-stone-600">
+                        <span className="mt-0.5 shrink-0 rounded-full border border-forest-900/15 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-stone-600">
                           {stockLabel(variant.stockStatus)}
                         </span>
                       ) : null}
@@ -136,7 +136,7 @@ export function SeasonShelf({
                         <p className="font-serif text-2xl tracking-[-0.03em] text-forest-950">
                           {formatInr(variant.priceInr)}
                         </p>
-                        <p className="mt-0.5 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-stone-500">
+                        <p className="mt-0.5 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-stone-500">
                           {variant.label} · small lot
                         </p>
                       </div>

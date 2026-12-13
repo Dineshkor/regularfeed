@@ -38,7 +38,7 @@ export function CartToast() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-4 bottom-[calc(env(safe-area-inset-bottom)+5.25rem)] z-[60] flex justify-center sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[23rem] sm:justify-start">
+    <div className="pointer-events-none fixed inset-x-4 bottom-[calc(env(safe-area-inset-bottom)+5.25rem)] z-[60] flex justify-center max-sm:[body:has([data-basket-bar])_&]:hidden sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[23rem] sm:justify-start">
       <AnimatePresence>
         {message ? (
           <motion.div

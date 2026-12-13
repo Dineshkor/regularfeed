@@ -143,7 +143,7 @@ export function CartView({ products }: { products: CatalogProduct[] }) {
                       type="button"
                       onClick={() => setQty(line.variantId, line.qty - 1)}
                       aria-label={`Decrease ${line.product.name} quantity`}
-                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-forest-950 transition-colors hover:bg-forest-900 hover:text-ivory-50"
+                      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-forest-950 transition-colors hover:bg-forest-900 hover:text-ivory-50"
                     >
                       <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -154,21 +154,21 @@ export function CartView({ products }: { products: CatalogProduct[] }) {
                       type="button"
                       onClick={() => setQty(line.variantId, line.qty + 1)}
                       aria-label={`Increase ${line.product.name} quantity`}
-                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-forest-950 transition-colors hover:bg-forest-900 hover:text-ivory-50"
+                      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-forest-950 transition-colors hover:bg-forest-900 hover:text-ivory-50"
                     >
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <span className="text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-stone-500">
+                    <span className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-stone-500">
                       {formatInr(line.variant.priceInr)} each
                     </span>
                     <button
                       type="button"
                       onClick={() => removeItem(line.variantId)}
                       aria-label={`Remove ${line.product.name} from basket`}
-                      className="flex cursor-pointer items-center gap-1.5 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-stone-500 transition-colors hover:text-terracotta-700"
+                      className="flex min-h-11 cursor-pointer items-center gap-1.5 px-1 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-stone-500 transition-colors hover:text-terracotta-700"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       Remove

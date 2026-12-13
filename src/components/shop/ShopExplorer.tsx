@@ -86,7 +86,7 @@ export function ShopExplorer({
                   aria-pressed={active}
                   onClick={() => selectCategory(category.slug)}
                   className={cn(
-                    "h-10 shrink-0 cursor-pointer rounded-full border px-4 text-[0.62rem] font-bold uppercase tracking-[0.13em] transition-colors",
+                    "h-11 shrink-0 cursor-pointer rounded-full border px-4 text-[0.68rem] font-bold uppercase tracking-[0.12em] transition-colors",
                     active
                       ? "border-forest-900 bg-forest-900 text-ivory-50"
                       : "border-forest-900/20 text-stone-600 hover:border-forest-900/60 hover:text-forest-950",
@@ -103,7 +103,7 @@ export function ShopExplorer({
           {visibleProducts.length} {visibleProducts.length === 1 ? "product" : "products"} shown
         </p>
 
-        <motion.div layout={!reducedMotion} className="grid gap-5 pb-24 pt-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <motion.div layout={!reducedMotion} className="grid gap-3 pb-24 pt-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
           <AnimatePresence initial={false} mode="popLayout">
             {visibleProducts.map((product, index) => (
               <motion.div

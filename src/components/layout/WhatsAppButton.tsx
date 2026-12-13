@@ -14,6 +14,7 @@ export function WhatsAppButton() {
 
   return (
     <a
+      data-whatsapp-fab
       href={href}
       target="_blank"
       rel="noopener noreferrer"

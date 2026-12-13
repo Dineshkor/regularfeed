@@ -105,8 +105,8 @@ export function HotShelf({
           </div>
         </Reveal>
 
-        <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-dashed border-forest-900/20 pt-5">
-          <span className="mr-1 text-[0.55rem] font-bold uppercase tracking-[0.18em] text-stone-500">
+        <div className="mt-10 flex items-center gap-2 overflow-x-auto border-t border-dashed border-forest-900/20 pt-5 [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden">
+          <span className="mr-1 shrink-0 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-stone-500">
             Filter by shelf
           </span>
           {[{ slug: "all", name: "All shelves" }, ...shelves].map((category) => {
@@ -119,7 +119,7 @@ export function HotShelf({
                 aria-pressed={active}
                 onClick={() => setActiveCategory(category.slug)}
                 className={cn(
-                  "h-9 shrink-0 cursor-pointer rounded-full border px-3.5 text-[0.6rem] font-bold uppercase tracking-[0.13em] transition-colors",
+                  "h-11 shrink-0 cursor-pointer rounded-full border px-4 text-[0.68rem] font-bold uppercase tracking-[0.12em] transition-colors sm:h-10",
                   active
                     ? "border-forest-900 bg-forest-900 text-ivory-50"
                     : "border-forest-900/20 text-stone-600 hover:border-forest-900/60 hover:text-forest-950",
@@ -136,7 +136,7 @@ export function HotShelf({
           shown
         </p>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
           {visible.map((product) => {
             const variant = defaultVariant(product);
             const rank = product.trendingRank ?? 0;
@@ -144,7 +144,7 @@ export function HotShelf({
             return (
               <article
                 key={product.slug}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[1.7rem] border border-forest-900/12 bg-ivory-50 shadow-[0_30px_70px_-65px_rgba(14,29,22,0.8)] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-forest-900/25 hover:shadow-lift"
+                className="group relative flex h-auto w-[80%] max-w-[20rem] shrink-0 snap-center flex-col overflow-hidden rounded-[1.7rem] border border-forest-900/12 bg-ivory-50 sm:h-full sm:w-auto sm:max-w-none shadow-[0_30px_70px_-65px_rgba(14,29,22,0.8)] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-forest-900/25 hover:shadow-lift"
               >
                 <div
                   className={cn(
@@ -152,7 +152,7 @@ export function HotShelf({
                     categoryTint(product.categorySlug),
                   )}
                 >
-                  <span className="absolute left-5 top-5 z-10 inline-flex items-center gap-1.5 rounded-full bg-forest-950 px-2.5 py-1 text-[0.5rem] font-bold uppercase tracking-[0.16em] text-saffron-300">
+                  <span className="absolute left-5 top-5 z-10 inline-flex items-center gap-1.5 rounded-full bg-forest-950 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-saffron-300">
                     <Flame className="h-3 w-3" strokeWidth={1.9} aria-hidden="true" />
                     Hot {String(rank).padStart(2, "0")}
                   </span>
@@ -172,7 +172,7 @@ export function HotShelf({
                     image={product.image}
                     className="relative h-36 w-auto drop-shadow-[0_20px_18px_rgba(14,29,22,0.18)] transition-transform duration-500 group-hover:-rotate-2 group-hover:scale-[1.03]"
                   />
-                  <span className="absolute bottom-3 left-5 text-[0.52rem] font-bold uppercase tracking-[0.18em] text-forest-900/55">
+                  <span className="absolute bottom-3 left-5 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-forest-900/60">
                     {categoryNameBySlug.get(product.categorySlug) ??
                       product.categorySlug}
                   </span>
@@ -189,7 +189,7 @@ export function HotShelf({
                       </p>
                     </div>
                     {variant.stockStatus !== "in_stock" ? (
-                      <span className="mt-0.5 shrink-0 rounded-full border border-forest-900/15 px-2.5 py-1 text-[0.52rem] font-bold uppercase tracking-[0.12em] text-stone-600">
+                      <span className="mt-0.5 shrink-0 rounded-full border border-forest-900/15 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-stone-600">
                         {stockLabel(variant.stockStatus)}
                       </span>
                     ) : null}
@@ -204,7 +204,7 @@ export function HotShelf({
                       <p className="font-serif text-2xl tracking-[-0.03em] text-forest-950">
                         {formatInr(variant.priceInr)}
                       </p>
-                      <p className="mt-0.5 text-[0.58rem] font-bold uppercase tracking-[0.15em] text-stone-500">
+                      <p className="mt-0.5 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-stone-500">
                         {variant.label}
                       </p>
                     </div>

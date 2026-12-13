@@ -19,7 +19,7 @@ export function SiteFooter() {
     : null;
 
   return (
-    <footer className="relative overflow-hidden bg-forest-950 text-ivory-100">
+    <footer className="relative overflow-hidden bg-forest-950 text-ivory-100 max-sm:pb-24">
       <div
         className="grain pointer-events-none absolute inset-0 opacity-[0.08]"
         aria-hidden="true"

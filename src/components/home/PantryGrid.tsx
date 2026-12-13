@@ -70,7 +70,7 @@ export function PantryGrid({ products }: { products: CatalogProduct[] }) {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {picks.map((product, index) => (
             <Reveal key={product.id} delay={(index % 4) * 0.06}>
               <ProductCard product={product} />

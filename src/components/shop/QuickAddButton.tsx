@@ -21,11 +21,14 @@ export function QuickAddButton({
   productName,
   stockStatus = "in_stock",
   className,
+  compact = false,
 }: {
   variantId: string;
   productName: string;
   stockStatus?: StockStatus;
   className?: string;
+  /** Icon-only on phones, full label from `sm` up. */
+  compact?: boolean;
 }) {
   const addItem = useCart((state) => state.addItem);
   const [added, setAdded] = useState(false);
@@ -65,6 +68,7 @@ export function QuickAddButton({
       }
       className={cn(
         "relative inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-4 text-[0.8rem] font-semibold tracking-[-0.01em] transition-[background-color,color,box-shadow] duration-200",
+        compact && !unavailable && "w-11 px-0 sm:w-auto sm:px-4",
         unavailable
           ? "cursor-not-allowed bg-forest-900/8 text-stone-500"
           : added
@@ -85,14 +89,14 @@ export function QuickAddButton({
           {added ? (
             <>
               <Check className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-              Added
+              <span className={compact ? "sr-only sm:not-sr-only" : undefined}>Added</span>
             </>
           ) : unavailable ? (
             stockLabel(stockStatus)
           ) : (
             <>
               <Plus className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-              Add
+              <span className={compact ? "sr-only sm:not-sr-only" : undefined}>Add</span>
             </>
           )}
         </motion.span>

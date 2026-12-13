@@ -133,7 +133,7 @@ export function ShopHero({ products }: { products: CatalogProduct[] }) {
 
         <motion.div
           style={reducedMotion ? undefined : { y: shelfY }}
-          className="relative mx-auto h-[23rem] w-full max-w-[29rem] sm:h-[29rem] lg:mr-[-2rem] lg:h-[37rem] lg:max-w-[32rem]"
+          className="relative mx-auto h-[26.5rem] w-full max-w-[29rem] sm:h-[29rem] lg:mr-[-2rem] lg:h-[37rem] lg:max-w-[32rem]"
           aria-label="Three pantry favourites"
         >
           <div className="absolute inset-x-[3%] bottom-[2%] h-[66%] rounded-[45%_55%_48%_52%/52%_44%_56%_48%] bg-ivory-100/95 shadow-[0_50px_100px_-28px_rgba(0,0,0,0.65)]" aria-hidden="true" />

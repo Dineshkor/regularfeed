@@ -90,7 +90,7 @@ export function BestSellers({
           <Reveal className="h-full">
             <article className="group flex h-full flex-col overflow-hidden rounded-[1.9rem] bg-ivory-50 text-forest-950 shadow-[0_45px_100px_-55px_rgba(0,0,0,0.85)]">
               <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-saffron-200/75 px-6 pb-4 pt-12">
-                <span className="absolute left-6 top-6 text-[0.55rem] font-bold uppercase tracking-[0.22em] text-forest-900/55">
+                <span className="absolute left-6 top-6 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-forest-900/60">
                   The counter&apos;s pick
                 </span>
                 <span
@@ -123,7 +123,7 @@ export function BestSellers({
                   <p className="font-hindi text-sm text-terracotta-700">
                     {first.nameHi}
                   </p>
-                  <span className="shrink-0 rounded-full border border-forest-900/15 px-3 py-1 text-[0.55rem] font-bold uppercase tracking-[0.16em] text-stone-500">
+                  <span className="shrink-0 rounded-full border border-forest-900/15 px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-stone-500">
                     {categoryNameBySlug.get(first.categorySlug) ??
                       first.categorySlug}
                   </span>
@@ -141,7 +141,7 @@ export function BestSellers({
                       <p className="font-serif text-2xl tracking-[-0.03em]">
                         {formatInr(firstVariant.priceInr)}
                       </p>
-                      <p className="mt-0.5 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-stone-500">
+                      <p className="mt-0.5 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-stone-500">
                         {firstVariant.label} · {stockLabel(firstVariant.stockStatus)}
                       </p>
                     </div>
@@ -158,7 +158,7 @@ export function BestSellers({
           </Reveal>
 
           <Reveal delay={0.1} className="flex h-full flex-col">
-            <p className="flex items-center justify-between gap-4 pb-3 text-[0.55rem] font-bold uppercase tracking-[0.22em] text-ivory-100/35">
+            <p className="flex items-center justify-between gap-4 pb-3 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ivory-100/50">
               <span>Rank / provision</span>
               <span>Price · add</span>
             </p>
@@ -193,7 +193,7 @@ export function BestSellers({
                           <span className="block truncate font-serif text-[1.15rem] leading-tight tracking-[-0.02em] text-ivory-50 sm:text-[1.3rem]">
                             {product.name}
                           </span>
-                          <span className="mt-1 block truncate text-[0.55rem] font-bold uppercase tracking-[0.16em] text-ivory-100/40">
+                          <span className="mt-1 block truncate text-[0.62rem] font-bold uppercase tracking-[0.12em] text-ivory-100/55">
                             {categoryNameBySlug.get(product.categorySlug) ??
                               product.categorySlug}{" "}
                             · {variant.label}
@@ -207,7 +207,8 @@ export function BestSellers({
                         variantId={variant.id}
                         productName={product.name}
                         stockStatus={variant.stockStatus}
-                        className="hidden bg-ivory-50 text-forest-950 hover:bg-saffron-300 sm:inline-flex"
+                        compact
+                        className="bg-ivory-50 text-forest-950 hover:bg-saffron-300"
                       />
                     </div>
                   </li>
@@ -215,7 +216,7 @@ export function BestSellers({
               })}
             </ol>
 
-            <p className="mt-5 text-[0.72rem] leading-6 text-ivory-100/35">
+            <p className="mt-5 text-[0.75rem] leading-6 text-ivory-100/55">
               A short list, not the whole shelf. Packing order follows the
               season, so sizes sell out unevenly.
             </p>
