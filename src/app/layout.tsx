@@ -94,6 +94,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en-IN"
+      // globals.css sets scroll-behavior: smooth. This makes Next switch it off
+      // while changing pages, so every navigation lands at the top instantly
+      // instead of gliding there and being cut off by the pinned eatery scenes.
+      data-scroll-behavior="smooth"
       className={`${fraunces.variable} ${manrope.variable} ${notoDevanagari.variable}`}
     >
       <body className="flex min-h-dvh flex-col bg-ivory-100">
